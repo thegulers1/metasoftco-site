@@ -37,6 +37,8 @@ export async function loadCampaign() {
             "dijital-hediye-carki-aktivasyonu",
             "quiz-bilgi-yarismasi",
             "karaoke",
+            "dijital-pence-oyunu",
+            "interaktif-cizim-dilek-duvari",
           ],
         },
       },

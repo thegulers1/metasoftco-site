@@ -685,6 +685,19 @@
   border-color: var(--ink);
   color: var(--yellow);
 }
+.participationGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 64px);
+  margin: 64px 0;
+}
+.participationGrid article { min-width: 0; }
+.participationGrid .frame { margin-bottom: 28px; }
+.games .participationGrid .frameMedia img { aspect-ratio: 4 / 3; }
+@media (max-width: 800px) {
+  .participationGrid { grid-template-columns: 1fr; gap: 56px; }
+}
+
 .gameGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

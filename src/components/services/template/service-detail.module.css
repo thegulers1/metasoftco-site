@@ -44,6 +44,13 @@
 .media img {
   object-fit: contain !important;
 }
+/* Keep uploaded portrait demos intact, including their drawing controls. */
+.media:has(video[data-orientation="portrait"]) {
+  aspect-ratio: 9 / 16;
+}
+.media :global(.ms-video) video {
+  object-fit: contain;
+}
 .noMedia {
   grid-template-columns: minmax(0, 1.8fr) minmax(280px, 0.82fr);
 }

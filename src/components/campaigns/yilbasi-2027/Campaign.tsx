@@ -231,6 +231,39 @@ const gameFeatures: Feature[] = [
   },
 ];
 
+const participationFeatures: (Feature & { image: CampaignImage })[] = [
+  {
+    id: "yilbasi-pence-oyunu",
+    name: "Dijital Pençe Oyunu",
+    product: "Dijital Pençe Oyunu",
+    note: "Joystick veya telefonla kontrol",
+    title: "Yılbaşı hediyesini hedefle.",
+    body: "Klasik ayıcık yakalama heyecanı büyük ekrana taşınır. Katılımcı gerçek joystick veya kendi telefonuyla dijital pençeyi yönlendirir; yılbaşı kutularını ya da markanızın ürünlerini yakalamaya çalışır. Fiziksel ödül verilecekse teslim akışı ayrıca planlanır.",
+    chips: ["2D ekran oyunu", "Markaya özel hediyeler"],
+    slug: "dijital-pence-oyunu",
+    image: {
+      url: "https://res.cloudinary.com/dqkehdebg/image/upload/v1795982227/metasoftco/services/dilek-duvari/yilbasi-pence-oyunu-2026-11.webp",
+      width: 1448, height: 1086,
+      alt: "Yılbaşı partisinde joystick ile dijital hediye yakalayan katılımcı — temsili etkinlik kurulumu",
+    },
+  },
+  {
+    id: "yilbasi-dilek-duvari",
+    name: "İnteraktif Çizim ve Dilek Duvarı",
+    product: "Çizim ve Dilek Duvarı",
+    note: "Tabletten ortak ekrana",
+    title: "Yeni yıla kendi izini bırak.",
+    body: "Katılımcılar tablette bir yılbaşı objesi seçer; kalemle desen, imza veya kısa bir dilek ekler. Kişiselleştirilen çoraplar, yıldızlar ve süsler büyük ekranda buluşur. Gece ilerledikçe herkesin katkısıyla ortak bir yılbaşı kompozisyonu oluşur.",
+    chips: ["Tablette çizim", "Ortak dijital duvar"],
+    slug: "interaktif-cizim-dilek-duvari",
+    image: {
+      url: "https://res.cloudinary.com/dqkehdebg/image/upload/v1795982227/metasoftco/services/dilek-duvari/yilbasi-dilek-duvari-2026-11.webp",
+      width: 1448, height: 1086,
+      alt: "Tablette yılbaşı çorabı süsleyen katılımcı ve dijital dilek duvarı — temsili etkinlik kurulumu",
+    },
+  },
+];
+
 const gameCards: (Feature & { players: string })[] = [
   {
     id: "kartopu-duellosu",
@@ -319,6 +352,8 @@ const baseChoices = [
   "AI Karikatür Video",
   "Hediye Çarkı",
   "İnteraktif Oyun",
+  "Dijital Pençe Oyunu",
+  "Çizim ve Dilek Duvarı",
 ];
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -779,7 +814,7 @@ export default function Campaign({
   const [aiPhoto, aiVideo, robo, booth, video360, momento, caricature] =
     photoFeatures;
   const [bag, timer, wheel] = gameFeatures;
-  const index = [...photoFeatures, ...gameFeatures, ...gameCards];
+  const index = [...photoFeatures, ...gameFeatures, ...participationFeatures, ...gameCards];
   const photoCount = photoFeatures.length;
   const total = index.length;
 
@@ -1051,11 +1086,22 @@ export default function Campaign({
               <Copy item={wheel} no={10} />
             </article>
 
+            <div className={styles.participationGrid}>
+              {participationFeatures.map((item, i) => (
+                <article key={item.id} id={item.id} data-reveal>
+                  <Frame shape="wide" caption={`${item.name.toLocaleUpperCase("tr-TR")} · TEMSİLİ YILBAŞI KURULUMU`}>
+                    <Photo image={item.image} sizes="(max-width:800px) 92vw, 44vw" />
+                  </Frame>
+                  <Copy item={item} no={11 + i} />
+                </article>
+              ))}
+            </div>
+
             <div className={styles.gameGrid} data-reveal>
               {gameCards.map((item, i) => (
                 <article key={item.id} id={item.id}>
                   <div>
-                    <span className={styles.gameNo}>{pad(11 + i)}</span>
+                    <span className={styles.gameNo}>{pad(13 + i)}</span>
                     <span className={styles.players}>{item.players}</span>
                   </div>
                   <h3>{item.name}</h3>
