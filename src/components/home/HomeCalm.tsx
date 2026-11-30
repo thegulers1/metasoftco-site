@@ -167,6 +167,23 @@ export default function HomeCalm({
                 <span className="hc-hero__down" aria-hidden="true">↓</span>
             </section>
 
+            {locale === "tr" && (
+                <section className="hc-holiday" aria-labelledby="hc-holiday-title">
+                    <div className="hc-holiday__inner">
+                        <div className="hc-holiday__copy">
+                            <span className="hc-holiday__eyebrow">YILBAŞI ETKİNLİKLERİ · 2027</span>
+                            <h2 id="hc-holiday-title">Yeni yılı birlikte <em>unutulmaz</em> karşılayın.</h2>
+                            <p>AI fotoğraflar, interaktif oyunlar ve herkesin izini bıraktığı deneyimlerle yılbaşı partinize özel bir dünya kurun.</p>
+                            <Link href="/hizmetler/yilbasi-partisi-aktiviteleri" className="hc-btn hc-btn--acc">Yılbaşı aktivitelerini keşfet ↗</Link>
+                        </div>
+                        <div className="hc-holiday__visual">
+                            <MsImg src="/images/dilek-duvari/yilbasi-dilek-duvari.webp" alt="Yılbaşı etkinliğinde tablette çizim yapan katılımcı ve dijital dilek duvarı — temsili konsept" sizes="(max-width: 760px) 100vw, 50vw" />
+                            <span>ÇİZİM, OYUN VE BİRLİKTE KUTLAMA</span>
+                        </div>
+                    </div>
+                </section>
+            )}
+
             <section className="hc-proof" aria-label={t.trust}>
                 {/* Every client logo, sliding slowly; the list is drawn twice so the loop is seamless. */}
                 <div className="hc-logos">
