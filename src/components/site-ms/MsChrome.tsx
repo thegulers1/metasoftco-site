@@ -52,6 +52,13 @@ function useLocaleSwitch(pathname: string | null) {
 /** Navigation for every page except the homepage, which draws its own. */
 export function MsNav() {
     const pathname = usePathname();
+    const [scrolled, setScrolled] = useState(false);
+    useEffect(() => {
+        const update = () => setScrolled(window.scrollY > 24);
+        update();
+        window.addEventListener("scroll", update, { passive: true });
+        return () => window.removeEventListener("scroll", update);
+    }, []);
     // The menu remembers the page it was opened on, so navigating closes it.
     const [openAt, setOpenAt] = useState<string | null>(null);
     const open = openAt !== null && openAt === pathname;
@@ -84,10 +91,11 @@ export function MsNav() {
     return (
         <>
             <a href="#main-content" className="ms-skip">{copy.skipLink}</a>
-            <header className="ms-nav">
+            <header className={`ms-nav${scrolled ? " ms-nav--scrolled" : ""}`}>
                 <Link href={home} className="ms-nav__logo" aria-label={copy.homeAria} data-cursor={copy.cursor.home}>
                     {/* 400 px copy of blackLogo.png (1803 px, 30 KB): the nav shows it at most 160 px wide. */}
                     <Image src="/blackLogo-nav.webp" alt="MetasoftCo" width={160} height={63} priority unoptimized />
+                    <span className="ms-nav__holiday" aria-hidden="true"><span className="ms-nav__hat">❄</span><span className="ms-nav__snowcap">✦</span></span>
                 </Link>
                 <span className="ms-nav__spacer" />
                 <nav className="ms-nav__links" aria-label={copy.navAria}>
