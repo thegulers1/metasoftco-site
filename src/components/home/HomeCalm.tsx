@@ -170,6 +170,7 @@ export default function HomeCalm({
             {locale === "tr" && (
                 <section className="hc-holiday" aria-labelledby="hc-holiday-title">
                     <div className="hc-holiday__inner">
+                        <div className="hc-holiday__snow" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <span key={i}>❄</span>)}</div>
                         <div className="hc-holiday__copy">
                             <span className="hc-holiday__eyebrow">YILBAŞI ETKİNLİKLERİ · 2027</span>
                             <h2 id="hc-holiday-title">Yeni yılı birlikte <em>unutulmaz</em> karşılayın.</h2>
@@ -177,8 +178,8 @@ export default function HomeCalm({
                             <Link href="/hizmetler/yilbasi-partisi-aktiviteleri" className="hc-btn hc-btn--acc">Yılbaşı aktivitelerini keşfet ↗</Link>
                         </div>
                         <div className="hc-holiday__visual">
-                            <MsImg src="/images/dilek-duvari/yilbasi-dilek-duvari.webp" alt="Yılbaşı etkinliğinde tablette çizim yapan katılımcı ve dijital dilek duvarı — temsili konsept" sizes="(max-width: 760px) 100vw, 50vw" />
-                            <span>ÇİZİM, OYUN VE BİRLİKTE KUTLAMA</span>
+                            <MsImg src="/images/yilbasi/v/kapak.webp" alt="Yılbaşı etkinliğinde AI Photo deneyimi ve örnek yılbaşı portresi" sizes="(max-width: 760px) 100vw, 50vw" />
+                            <span>AI PHOTO · YILBAŞI DENEYİMİ</span>
                         </div>
                     </div>
                 </section>

@@ -18,20 +18,24 @@
 }
 
 /* Seasonal campaign: self-contained so it can be removed after the holidays. */
-.hc-holiday { padding: 0 var(--ms-gut) clamp(64px, 7vw, 112px); }
-.hc-holiday__inner { max-width: var(--hc-max); margin: auto; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid #405249; border-radius: 22px; background: #12291f; }
-.hc-holiday__copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; padding: clamp(32px, 5vw, 76px); }
-.hc-holiday__eyebrow { color: #e5c883; font-size: 11px; letter-spacing: .16em; font-weight: 700; }
-.hc-holiday__copy h2 { margin: 0; color: #f5f2e8; font-size: clamp(36px, 4.2vw, 66px); line-height: 1.04; letter-spacing: -.045em; }
-.hc-holiday__copy h2 em { color: #dfc78b; font-style: normal; }
-.hc-holiday__copy p { max-width: 470px; margin: 0; color: #d3ddd5; line-height: 1.7; font-size: clamp(15px, 1.3vw, 18px); }
-.hc-holiday__visual { position: relative; min-height: 420px; overflow: hidden; }
-.hc-holiday__visual > span { position: absolute; left: 22px; bottom: 20px; color: white; background: #10251ed9; border-radius: 4px; padding: 9px 12px; font-size: 10px; letter-spacing: .1em; }
-@media (max-width: 760px) {
- .hc-holiday__inner { grid-template-columns: 1fr; }
- .hc-holiday__copy { padding: 36px 26px; }
- .hc-holiday__visual { min-height: 285px; }
-}
+ .hc-holiday { padding: 0 var(--ms-gut) clamp(64px, 7vw, 112px); }
+.hc-holiday__inner { position: relative; isolation: isolate; max-width: var(--hc-max); margin: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; border: 1px solid #b34949; border-radius: 24px; background: radial-gradient(circle at 15% 20%, #b72030, #76111e 60%, #490b16); }
+.hc-holiday__copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; padding: clamp(32px, 5vw, 76px); }
+.hc-holiday__eyebrow { color: #f7d69d; font-size: 11px; letter-spacing: .16em; font-weight: 700; }
+.hc-holiday__copy h2 { margin: 0; color: #fff9ef; font-size: clamp(36px, 4.2vw, 66px); line-height: 1.04; letter-spacing: -.045em; }
+.hc-holiday__copy h2 em { color: #f5d69b; font-style: normal; }
+.hc-holiday__copy p { max-width: 470px; margin: 0; color: #ffebe2; line-height: 1.7; font-size: clamp(15px, 1.3vw, 18px); }
+.hc-holiday__visual { position: relative; min-width: 0; min-height: 440px; overflow: hidden; }
+.hc-holiday__visual img { object-fit: cover; object-position: center; }
+.hc-holiday__visual > span { position: absolute; left: 22px; bottom: 20px; color: white; background: #5c121bd9; border-radius: 4px; padding: 9px 12px; font-size: 10px; letter-spacing: .1em; }
+.hc-holiday__snow { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.hc-holiday__snow span { position: absolute; top: -12%; color: #fff5e3; opacity: .35; font-size: 16px; animation: hc-snow 12s linear infinite; }
+.hc-holiday__snow span:nth-child(3n) { font-size: 26px; opacity: .24; animation-duration: 16s; }
+.hc-holiday__snow span:nth-child(1) { left: 5%; animation-delay: -2s; } .hc-holiday__snow span:nth-child(2) { left: 13%; animation-delay: -9s; } .hc-holiday__snow span:nth-child(3) { left: 22%; animation-delay: -5s; } .hc-holiday__snow span:nth-child(4) { left: 30%; animation-delay: -11s; } .hc-holiday__snow span:nth-child(5) { left: 38%; animation-delay: -4s; } .hc-holiday__snow span:nth-child(6) { left: 47%; animation-delay: -13s; } .hc-holiday__snow span:nth-child(7) { left: 55%; animation-delay: -7s; } .hc-holiday__snow span:nth-child(8) { left: 64%; animation-delay: -1s; } .hc-holiday__snow span:nth-child(9) { left: 72%; animation-delay: -10s; } .hc-holiday__snow span:nth-child(10) { left: 80%; animation-delay: -6s; } .hc-holiday__snow span:nth-child(11) { left: 89%; animation-delay: -3s; } .hc-holiday__snow span:nth-child(12) { left: 96%; animation-delay: -12s; }
+@keyframes hc-snow { to { transform: translate3d(24px, 650px, 0) rotate(180deg); } }
+@media (max-width: 900px) { .hc-holiday__inner { grid-template-columns: 1fr; } .hc-holiday__copy { padding: clamp(30px, 6vw, 56px); } .hc-holiday__visual { min-height: 0; aspect-ratio: 16 / 9; } }
+@media (max-width: 480px) { .hc-holiday__copy { gap: 20px; padding: 32px 24px; } .hc-holiday__copy h2 { font-size: 36px; } .hc-holiday__visual > span { font-size: 9px; } }
+@media (prefers-reduced-motion: reduce) { .hc-holiday__snow span { animation: none; } }
 
 /* ---------- Hero: centred, full screen, one living light ---------- */
 
