@@ -583,6 +583,13 @@
   color: var(--fg);
   border-color: var(--fg);
 }
+/* Shared site link hover styles otherwise override the light game section. */
+.page .games .detail,
+.page .games .detail:hover,
+.page .games .detail:focus-visible {
+  color: var(--fg);
+  border-color: currentColor;
+}
 
 /* Fotoğraf → video ikilisi */
 .duo {
