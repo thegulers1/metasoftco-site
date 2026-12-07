@@ -8,6 +8,7 @@ import ImageUpload from "@/components/editpanel/ImageUpload";
 import GalleryUpload from "@/components/editpanel/GalleryUpload";
 import VideoUpload from "@/components/editpanel/VideoUpload";
 import RichTextEditor from "@/components/editpanel/RichTextEditor";
+import SeoPageBox from "@/components/editpanel/SeoPageBox";
 import type { ServiceRevision } from "@/lib/ai-draft-shared";
 
 export const dynamic = 'force-dynamic';
@@ -900,6 +901,9 @@ export default function EditServicePage({
                 {/* SEO Tab */}
                 {activeTab === "seo" && (
                     <>
+                        <div className="mb-6">
+                            <SeoPageBox kind="service" id={id} />
+                        </div>
                         <div className="p-4 bg-blue-50 rounded-lg mb-6">
                             <p className="text-sm text-blue-800">
                                 SEO alanları boş bırakılırsa otomatik olarak hizmet başlığı ve açıklaması kullanılır.

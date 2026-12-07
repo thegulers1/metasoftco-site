@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { use } from "react";
 import { useToast } from "@/providers/ToastProvider";
 import RichTextEditor from "@/components/editpanel/RichTextEditor";
+import SeoPageBox from "@/components/editpanel/SeoPageBox";
 
 export const dynamic = "force-dynamic";
 
@@ -335,6 +336,9 @@ export default function EditCategoryPage({ params }: { params: Promise<{ id: str
                 {activeTab === "seo" && (
                     <div className="bg-white rounded-2xl p-6 shadow-sm">
                         <h2 className="text-sm font-semibold text-black mb-4">SEO Ayarları</h2>
+                        <div className="mb-6">
+                            <SeoPageBox kind="category" id={id} />
+                        </div>
                         <div className="space-y-4">
                             <div>
                                 <label className="block text-xs font-medium text-black/60 mb-1.5 uppercase tracking-wider">
