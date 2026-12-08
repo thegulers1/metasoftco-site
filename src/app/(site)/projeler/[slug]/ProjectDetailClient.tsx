@@ -6,7 +6,7 @@ import { displayTitle } from "@/lib/title-case";
 import Image from "next/image";
 import Link from "next/link";
 import { MsCaps, MsCrumbs, MsFacts, MsFaq, MsProse, MsSectionHead, MsWords, splitHtmlSections } from "@/components/site-ms/parts";
-import { MsGallery, MsVideo } from "@/components/site-ms/interactive";
+import { MsGallery, MsVideo, isWideVideo } from "@/components/site-ms/interactive";
 import { phase2Copy } from "@/lib/phase2-content";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { addHeadingAnchors } from "@/lib/utils";
@@ -168,7 +168,13 @@ export default function ProjectDetailClient({ project, nextProject, relatedServi
                         )}
                     </div>
                 </div>
-                {project.image && (
+                {project.video ? (
+                    <div className={`ms-hero__media ${isWideVideo(project.video) ? "ms-hero__media--wide" : "ms-hero__media--portrait"}`} data-reveal>
+                        {/* Shorts use YouTube's own frame: the 16:9 cover would be cropped to a sliver. */}
+                        <MsVideo src={project.video} title={title} poster={isWideVideo(project.video) ? project.image : null} fill />
+                        {project.client && <span className="ms-hero__tag ms-mono"><MsCaps text={displayTitle(project.client)} /></span>}
+                    </div>
+                ) : project.image && (
                     <div className="ms-hero__media" data-reveal>
                         <Image src={project.image} alt={title} fill priority sizes="(max-width: 899px) 100vw, 46vw" />
                         {project.client && <span className="ms-hero__tag ms-mono"><MsCaps text={displayTitle(project.client)} /></span>}
@@ -189,25 +195,10 @@ export default function ProjectDetailClient({ project, nextProject, relatedServi
                 </section>
             )}
 
-            {project.video && !about && (
-                <section className="ms-section" aria-labelledby="ms-pvideo">
-                    <MsSectionHead id="ms-pvideo" title={copy.videoTitle.replace(/[?.]$/, "")} meta={t.videoMeta} />
-                    <div data-reveal><MsVideo src={project.video} title={title} poster={project.image} /></div>
-                </section>
-            )}
-
             {about && (
                 <section className="ms-section" aria-labelledby="ms-pabout">
                     <MsSectionHead id="ms-pabout" title={copy.aboutTitle} meta={t.aboutMeta} />
-                    {project.video ? (
-                        <div className={`ms-about-split${project.video.includes("/shorts/") ? "" : " ms-about-split--wide"}`}>
-                            <div className="ms-about-split__text">{aboutBody}</div>
-                            <aside className="ms-about-split__media" aria-label={t.videoMeta} data-reveal>
-                                <span className="ms-mono ms-about-split__meta">{t.videoMeta}</span>
-                                <MsVideo src={project.video} title={title} poster={project.image} />
-                            </aside>
-                        </div>
-                    ) : aboutBody}
+                    {aboutBody}
                 </section>
             )}
 
