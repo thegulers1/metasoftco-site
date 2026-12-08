@@ -130,6 +130,23 @@ export default function ProjectDetailClient({ project, nextProject, relatedServi
         : null;
     const about = content ? splitHtmlSections(addHeadingAnchors(content.replace(/&nbsp;/g, " "))) : null;
 
+    const aboutBody = about && (about.sections.length === 0 ? (
+        <div data-reveal><MsProse html={about.intro} /></div>
+    ) : (
+        <>
+            {about.intro && <div data-reveal><MsProse html={about.intro} /></div>}
+            <div className="ms-cards">
+                {about.sections.map((section, index) => (
+                    <div key={`${index}-${section.title}`} className={`ms-card${index === 0 ? " ms-card--lead" : ""}`} data-reveal>
+                        <span className="ms-card__num">{String(index + 1).padStart(2, "0")}</span>
+                        <h3 className="ms-card__title" id={section.id}><MsCaps text={section.title} /></h3>
+                        <div className="ms-card__body" dangerouslySetInnerHTML={{ __html: section.html }} />
+                    </div>
+                ))}
+            </div>
+        </>
+    ));
+
     return (
         <article className="ms-page">
             <section className="ms-hero ms-hero--split">
@@ -172,7 +189,7 @@ export default function ProjectDetailClient({ project, nextProject, relatedServi
                 </section>
             )}
 
-            {project.video && (
+            {project.video && !about && (
                 <section className="ms-section" aria-labelledby="ms-pvideo">
                     <MsSectionHead id="ms-pvideo" title={copy.videoTitle.replace(/[?.]$/, "")} meta={t.videoMeta} />
                     <div data-reveal><MsVideo src={project.video} title={title} poster={project.image} /></div>
@@ -182,22 +199,15 @@ export default function ProjectDetailClient({ project, nextProject, relatedServi
             {about && (
                 <section className="ms-section" aria-labelledby="ms-pabout">
                     <MsSectionHead id="ms-pabout" title={copy.aboutTitle} meta={t.aboutMeta} />
-                    {about.sections.length === 0 ? (
-                        <div data-reveal><MsProse html={about.intro} /></div>
-                    ) : (
-                        <>
-                            {about.intro && <div data-reveal><MsProse html={about.intro} /></div>}
-                            <div className="ms-cards">
-                                {about.sections.map((section, index) => (
-                                    <div key={`${index}-${section.title}`} className={`ms-card${index === 0 ? " ms-card--lead" : ""}`} data-reveal>
-                                        <span className="ms-card__num">{String(index + 1).padStart(2, "0")}</span>
-                                        <h3 className="ms-card__title" id={section.id}><MsCaps text={section.title} /></h3>
-                                        <div className="ms-card__body" dangerouslySetInnerHTML={{ __html: section.html }} />
-                                    </div>
-                                ))}
-                            </div>
-                        </>
-                    )}
+                    {project.video ? (
+                        <div className={`ms-about-split${project.video.includes("/shorts/") ? "" : " ms-about-split--wide"}`}>
+                            <div className="ms-about-split__text">{aboutBody}</div>
+                            <aside className="ms-about-split__media" aria-label={t.videoMeta} data-reveal>
+                                <span className="ms-mono ms-about-split__meta">{t.videoMeta}</span>
+                                <MsVideo src={project.video} title={title} poster={project.image} />
+                            </aside>
+                        </div>
+                    ) : aboutBody}
                 </section>
             )}
 
