@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useToast } from "@/providers/ToastProvider";
 import ImageUpload from "@/components/editpanel/ImageUpload";
 import RichTextEditor from "@/components/editpanel/RichTextEditor";
+import SeoPageBox from "@/components/editpanel/SeoPageBox";
 import ServicePicker, { type ServiceOption } from "@/components/editpanel/ServicePicker";
 import FaqListEditor, { type FaqItem } from "@/components/editpanel/FaqListEditor";
 
@@ -394,6 +395,7 @@ export default function EditBlogPostPage({
 
                 {activeTab === "seo" && (
                     <div className="space-y-6">
+                        <SeoPageBox kind="blog" id={id} />
                         <div className="grid grid-cols-2 gap-6">
                             <div>
                                 <label className="block text-sm font-medium text-black/70 mb-2">Meta Başlık (TR)</label>

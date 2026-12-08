@@ -7,6 +7,7 @@ import ImageUpload from "@/components/editpanel/ImageUpload";
 import GalleryUpload from "@/components/editpanel/GalleryUpload";
 import VideoUpload from "@/components/editpanel/VideoUpload";
 import RichTextEditor from "@/components/editpanel/RichTextEditor";
+import SeoPageBox from "@/components/editpanel/SeoPageBox";
 import ServicePicker, { useServiceOptions } from "@/components/editpanel/ServicePicker";
 
 export const dynamic = 'force-dynamic';
@@ -562,6 +563,7 @@ export default function EditProjectPage({ params }: { params: Promise<{ id: stri
 
                 {activeTab === "seo" && (
                     <>
+                        {projectId && <SeoPageBox kind="project" id={projectId} />}
                         <div>
                             <label className="block text-sm font-medium text-black/70 mb-2">
                                 Meta Başlık

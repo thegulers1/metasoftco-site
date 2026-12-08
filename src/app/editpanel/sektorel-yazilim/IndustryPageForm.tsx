@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import { useToast } from "@/providers/ToastProvider";
 import FaqListEditor, { type FaqItem } from "@/components/editpanel/FaqListEditor";
+import SeoPageBox from "@/components/editpanel/SeoPageBox";
 
 const RichTextEditor = dynamic(() => import("@/components/editpanel/RichTextEditor"), { ssr: false });
 
@@ -159,6 +160,12 @@ export default function IndustryPageForm({ initialData, mode }: { initialData?: 
                     </button>
                 </div>
             </div>
+
+            {mode === "edit" && initialData?.id && (
+                <div className="mb-6">
+                    <SeoPageBox kind="industry" id={initialData.id} />
+                </div>
+            )}
 
             <div className="flex gap-1 mb-6 bg-black/5 rounded-xl p-1 w-fit">
                 {tabs.map((tab) => (

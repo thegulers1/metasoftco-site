@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import ImageUpload from "@/components/editpanel/ImageUpload";
+import SeoPageBox from "@/components/editpanel/SeoPageBox";
 import { useToast } from "@/providers/ToastProvider";
 
 interface ServiceOption {
@@ -259,6 +260,12 @@ export default function SectorPageForm({ initialData, mode }: SectorPageFormProp
                     </button>
                 </div>
             </div>
+
+            {mode === "edit" && initialData?.id && (
+                <div className="mb-6">
+                    <SeoPageBox kind="sector" id={initialData.id} />
+                </div>
+            )}
 
             {/* Tabs */}
             <div className="flex gap-1 mb-6 bg-black/5 rounded-xl p-1 w-fit">
