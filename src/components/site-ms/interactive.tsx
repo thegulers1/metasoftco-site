@@ -240,8 +240,8 @@ export function MsVideo({ src, title, poster, fill }: { src: string; title: stri
                         {fill && poster ? (
                             <MsImg src={poster} alt={title} sizes="(max-width: 899px) 100vw, 46vw" priority />
                         ) : (
-                            // eslint-disable-next-line @next/next/no-img-element -- YouTube's own thumbnail
-                            <img src={poster || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading={fill ? "eager" : "lazy"} />
+                            // eslint-disable-next-line @next/next/no-img-element -- YouTube's own thumbnail (oar2: the 9:16 Shorts frame)
+                            <img src={poster || `https://i.ytimg.com/vi/${id}/${portrait ? "oar2" : "hqdefault"}.jpg`} alt="" loading={fill ? "eager" : "lazy"} />
                         )}
                         <span className="ms-video__play" aria-hidden="true">
                             <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
