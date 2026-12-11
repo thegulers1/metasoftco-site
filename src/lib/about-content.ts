@@ -49,6 +49,7 @@ const tr: AboutDetail = {
         { name: "İnteraktif etkinlik oyunları", copy: "Reflex Game, Reflex Wall, Dijital Hediye Çarkı, Memory Game ve markaya özel oyunlar.", href: "/hizmetler/interaktif-etkinlik-aktiviteleri" },
         { name: "VR ve AR deneyimleri", copy: "Sanal ve artırılmış gerçeklikle stant ve lansman deneyimleri.", href: "/hizmetler/vr-ar-deneyimleri" },
         { name: "Video aktivasyonları", copy: "360 Video Booth ve paylaşılabilir video çıktıları.", href: "/hizmetler/video" },
+        { name: "Etkinlik standı tasarımı ve üretimi", copy: "Festival, AVM ve mağaza etkinlikleri için backdrop, podyum zemin ve desk; tasarım, üretim ve kurulum.", href: "/hizmetler/etkinlik-standi-tasarimi-ve-uretimi" },
         { name: "Data-Capture ve CRM", copy: "Deneyimi KVKK'ya uygun bir potansiyel müşteri listesine çeviren isteğe bağlı modül.", href: "/hizmetler/data-capture-crm" },
         { name: "Etkinlik ve marka aktivasyonu yazılımları", copy: "Etkinlik mikro siteleri, uygulamalar ve markaya özel yazılımlar.", href: "/hizmetler/yazilim-gelistirme" },
     ],

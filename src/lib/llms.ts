@@ -44,6 +44,7 @@ const SOLUTION_PAGES = [
     { title: "Data-Capture & CRM (etkinlikte lead toplama)", path: DATA_CAPTURE_HUB_PATH, note: dataCaptureHub.metaDescription },
     { title: "Kurumsal Etkinlik Teknolojisi", path: "/hizmetler/kurumsal-etkinlik-teknolojisi", note: "Lansman, fuar ve kurumsal etkinlikler için uçtan uca etkinlik teknolojisi." },
     { title: "Fuar Aktivasyonları", path: "/hizmetler/fuar-aktivasyonlari", note: "Fuar standında katılım ve lead toplama odaklı aktivasyonlar." },
+    { title: "Etkinlik Standı Tasarımı ve Üretimi", path: "/hizmetler/etkinlik-standi-tasarimi-ve-uretimi", note: "Güzellik festivali, AVM ve mağaza etkinlikleri için markaya özel stand: backdrop, podyum zemin, karşılama deski, ışıklı logo; 3D tasarım, baskı, üretim, nakliye, kurulum, söküm, depolama ve standa aktivasyon tek ekipten." },
     { title: "Sevgililer Günü Etkinlikleri", path: "/hizmetler/sevgililer-gunu-etkinlikleri", note: "AVM, mağaza ve markalar için 14 Şubat: AI Photo, fotoğraf şeridi, 360 video, interaktif oyun ve hediye çarkı; mekâna göre kurgu ve kiralama planlaması." },
     { title: "Photobooth Kiralama Fiyatları", path: "/hizmetler/photobooth-kiralama-fiyatlari", note: "Rakam içermeyen teklif rehberi: ekipman, süre, baskı, tasarım ve lojistiğe göre kapsam belirleme." },
     { title: "Kurumsal Yılbaşı Partisi Aktiviteleri", path: "/hizmetler/yilbasi-partisi-aktiviteleri", note: "Şirket yılbaşı partileri için AI photobooth, quiz, hediye çarkı ve 360 video; kişi sayısına göre öneriler." },

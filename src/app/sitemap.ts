@@ -45,6 +45,7 @@ const codePageUpdated = {
     microSite: "2026-09-29",
     presentation: "2026-11-17",
     team: "2026-10-20",
+    eventStand: "2026-12-11",
 } as const;
 
 const day = (value: string) => new Date(`${value}T00:00:00.000Z`);
@@ -123,6 +124,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         entry("/hizmetler/photobooth-kiralama-fiyatlari", day("2026-11-23"), 0.7),
         entry("/hizmetler/data-capture-crm", day(codePageUpdated.dataCapture), 0.7),
         entry("/hizmetler/markaya-ozel-etkinlik-yazilimi", day("2026-11-18"), 0.7),
+        entry("/hizmetler/etkinlik-standi-tasarimi-ve-uretimi", day(codePageUpdated.eventStand), 0.7),
         entry("/hizmetler/etkinlik-mikro-site-ve-uygulama", day(codePageUpdated.microSite), 0.7),
         entry("/sunum", day(codePageUpdated.presentation), 0.6),
         ...team.flatMap((member) => [
