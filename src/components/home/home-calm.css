@@ -480,6 +480,8 @@
 
 .hc-item__media img {
 	object-fit: cover;
+	/* Portrait photos in the 4:3 frame: crop from the top so heads stay in. */
+	object-position: 50% 15%;
 	transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
