@@ -4,6 +4,7 @@ import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/db";
 import { siteConfig, generateFAQSchema, generateBreadcrumbSchema, ogImageUrl } from "@/lib/site";
 import { serviceListingImage, shortServiceTitle } from "@/lib/service-listing";
+import { faqPlainText } from "@/lib/faq-text";
 import CapabilitiesIndexPrototype from "@/components/phase2/CapabilitiesIndexPrototype";
 
 // Read database content at request time; Docker builds have no database access.
@@ -53,7 +54,7 @@ const getCategories = unstable_cache(
 const serviceFAQs = [
     {
         question: "MetasoftCo hangi hizmetleri sunuyor?",
-        answer: "Etkinlikler için anahtar teslim kiralama yapıyoruz: AI photobooth ve yapay zekâ fotoğraf deneyimleri, klasik photobooth ve strip photo, interaktif oyunlar, hediye çarkı, video booth ve VR. Kurulum, markanıza özel tasarım ve sahadaki ekip fiyata dahildir. Mağaza, showroom ya da ofis gibi kalıcı noktalar için sistemlerimizi satın da alabilirsiniz; markanıza özel yazılım da geliştiriyoruz.",
+        answer: "Etkinlikler için anahtar teslim kiralama yapıyoruz: AI photobooth ve yapay zekâ fotoğraf deneyimleri, klasik photobooth ve strip photo, interaktif oyunlar, hediye çarkı, video booth ve VR. Kurulum, markanıza özel tasarım ve sahadaki ekip fiyata dahildir. Festival, AVM ve mağaza etkinlikleri için [etkinlik standını da tasarlayıp üretiyor ve kuruyoruz](/hizmetler/etkinlik-standi-tasarimi-ve-uretimi). Mağaza, showroom ya da ofis gibi kalıcı noktalar için sistemlerimizi satın da alabilirsiniz; markanıza özel yazılım da geliştiriyoruz.",
     },
     {
         question: "Yapay zeka etkinlik teknolojilerinde hangi yazılımları kullanıyorsunuz?",
@@ -121,7 +122,7 @@ export default async function HizmetlerPage() {
     const categoryTabs = categories
         .filter((category) => category.services.length > 0)
         .map((category) => ({ slug: category.slug, name: category.name }));
-    const faqSchema = generateFAQSchema(serviceFAQs);
+    const faqSchema = generateFAQSchema(serviceFAQs.map((item) => ({ ...item, answer: faqPlainText(item.answer) })));
     const breadcrumbSchema = generateBreadcrumbSchema([
         { name: "Anasayfa", url: siteConfig.url },
         { name: "Hizmetler", url: `${siteConfig.url}/hizmetler` },
