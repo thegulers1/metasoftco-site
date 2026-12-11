@@ -159,6 +159,7 @@ const photoFeatures: Feature[] = [
     title: "Fotoğrafçı misafirlerinizin yanına gelsin.",
     body: "Fuaye ve kokteyl alanında dolaşan robot fotoğrafçı misafirlere yaklaşır, ekranından poz verdirir ve çeker. Misafirler sabit bir fotoğraf noktasına gitmeden, bulundukları yerde katılır.",
     chips: ["FUAYEDE DOLAŞIR", "QR VE BASKI"],
+    slug: "robophoto-kiralama",
   },
   {
     id: "photobooth",

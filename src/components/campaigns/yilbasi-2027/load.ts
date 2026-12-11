@@ -39,6 +39,7 @@ export async function loadCampaign() {
             "karaoke",
             "dijital-pence-oyunu",
             "interaktif-cizim-dilek-duvari",
+            "robophoto-kiralama",
           ],
         },
       },
