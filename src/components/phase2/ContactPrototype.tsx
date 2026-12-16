@@ -1,5 +1,6 @@
 "use client";
 
+import VatBenefit from "@/components/site/VatBenefit";
 import Link from "next/link";
 import { FormEvent, Suspense, useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -206,6 +207,7 @@ export default function ContactPrototype({ locale }: { locale: Phase2Locale }) {
                         </div>
                     ) : (
                         <form className="ms-form" onSubmit={submit}>
+                            <VatBenefit compact locale={locale} />
                             <Suspense fallback={null}>
                                 <LinkedIntent onIntent={setIntent} onAudience={presetAudience} />
                             </Suspense>

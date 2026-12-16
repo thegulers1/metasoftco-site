@@ -1,5 +1,6 @@
 "use client";
 
+import VatBenefit from "@/components/site/VatBenefit";
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";
@@ -53,6 +54,7 @@ export default function QuoteForm() {
     );
   return (
     <form onSubmit={submit} className={styles.form}>
+            <VatBenefit compact />
       <label>
         Ad soyad *
         <input

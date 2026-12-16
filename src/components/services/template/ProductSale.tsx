@@ -1,5 +1,6 @@
 "use client";
 
+import VatBenefit from "@/components/site/VatBenefit";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -92,7 +93,7 @@ export default function ProductSale({
   const quoteMessage = [
     title,
     ...lines,
-    total !== null ? `${t("Liste toplamı", "List total")}: ${usd(total)} + ${t("KDV", "VAT")}` : "",
+    total !== null ? `${t("Liste toplamı", "List total")}: ${usd(total)} · ${t("KDV hariç", "VAT excluded")}` : "",
   ]
     .filter(Boolean)
     .join("\n");
@@ -123,6 +124,7 @@ export default function ProductSale({
 
         <div className={sale.configuration}>
           <div className={sale.price}>
+            <VatBenefit compact locale={locale} />
             {product.campaign && size.listPrice && (
               <span className={sale.badge}>
                 {t(
@@ -142,14 +144,14 @@ export default function ProductSale({
             </div>
             <small>
               {t(
-                "+ KDV · yazılım, kurulum ve eğitim dahil · ilk 1.000 görsel ücretsiz",
-                "+ VAT · software, installation and training included · first 1,000 images free",
+                "KDV hariç · yazılım, kurulum ve eğitim dahil · ilk 1.000 görsel ücretsiz",
+                "VAT excluded · software, installation and training included · first 1,000 images free",
               )}
             </small>
             {kit.length > 0 && product.fullKitLabel && (
               <p className={sale.fullKit}>
                 {tx(product.fullKitLabel)}:{" "}
-                <strong>{usd(fullKitPrice)}</strong> + {t("KDV", "VAT")}
+                <strong>{usd(fullKitPrice)}</strong> · {t("KDV hariç", "VAT excluded")}
               </p>
             )}
           </div>
@@ -317,9 +319,9 @@ export default function ProductSale({
             <div className={sale.total}>
               <span>{t("Toplam", "Total")}</span>
               <strong>{total !== null ? usd(total) : "—"}</strong>
-              <small>+ {t("KDV", "VAT")}</small>
+              <small>· {t("KDV hariç", "VAT excluded")}</small>
             </div>
-            <p>{t("Sayfadaki tüm fiyatlar USD’dir ve KDV hariçtir.", "All prices on this page are in USD and exclude VAT.")}</p>
+            <p>{t("Sayfadaki tüm fiyatlar USD’dir ve KDV hariçtir. Yazılım çözümlerimizde KDV istisnasından yararlanıyoruz; istisna kapsamı ve diğer kalemlere uygulanacak KDV teklifinizde belirtilir.", "All prices on this page are in USD and exclude VAT. We benefit from VAT exemption on our software solutions; the exemption scope and VAT on other items are specified in your quote.")}</p>
             {total !== null && (
               <p>
                 {t(

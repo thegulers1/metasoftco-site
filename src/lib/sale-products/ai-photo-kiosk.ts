@@ -267,15 +267,15 @@ export const AI_PHOTO_KIOSK: SaleProduct = {
     {
       q: { tr: "İkinci modülü sonradan ekleyebilir miyiz?", en: "Can we add the second module later?" },
       a: {
-        tr: "Evet. AI Photo ve Virtual Try-On aynı donanımda çalışır; ikinci modül 2.000 $ + KDV yazılım lisansıyla eklenir, ek cihaz gerekmez.",
-        en: "Yes. AI Photo and Virtual Try-On run on the same hardware; the second module is added with a $2,000 + VAT software licence and needs no extra device.",
+        tr: "Evet. AI Photo ve Virtual Try-On aynı donanımda çalışır; ikinci modül 2.000 $ yazılım lisansıyla eklenir, ek cihaz gerekmez.",
+        en: "Yes. AI Photo and Virtual Try-On run on the same hardware; the second module is added with a $2,000 software licence and needs no extra device.",
       },
     },
     {
       q: { tr: "Fiyatlar neden dolar, fatura nasıl kesiliyor?", en: "Why are prices in US dollars, and how are we invoiced?" },
       a: {
-        tr: "Kiosk donanımını ve bileşenlerini üreticiden dolarla tedarik ediyoruz. Fatura, fatura tarihindeki TCMB döviz satış kuru üzerinden TL olarak kesilir. Fiyatlara KDV dahil değildir.",
-        en: "We source the kiosk hardware and components in US dollars. Invoices are issued in TRY at the Central Bank of Türkiye selling rate on the invoice date. Prices exclude VAT.",
+        tr: "Kiosk donanımını ve bileşenlerini üreticiden dolarla tedarik ediyoruz. Fatura, fatura tarihindeki TCMB döviz satış kuru üzerinden TL olarak kesilir. Fiyatlara KDV dahil değildir. Yazılım çözümlerimizde KDV istisnasından yararlanıyoruz; istisna kapsamı ve diğer kalemlerin KDV bilgisi teklifte belirtilir.",
+        en: "We source the kiosk hardware and components in US dollars. Invoices are issued in TRY at the Central Bank of Türkiye selling rate on the invoice date. Prices exclude VAT. We benefit from VAT exemption on our software solutions; the exemption scope and VAT on other items are specified in the quote.",
       },
     },
     {
