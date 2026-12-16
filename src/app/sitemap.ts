@@ -1,3 +1,4 @@
+import { photoboothComparison } from "@/lib/photobooth-comparison";
 import { MetadataRoute } from "next";
 import { prisma } from "@/lib/db";
 import { siteConfig } from "@/lib/site";
@@ -112,6 +113,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         entry("/hizmetler/kurumsal-etkinlik-teknolojisi", day(codePageUpdated.corporate), 0.7),
         entry("/hizmetler/fotograf-mozaik-duvari", day("2026-12-16"), 0.6),
         entry("/hizmetler/fuar-aktivasyonlari", day(codePageUpdated.fairs), 0.6),
+        entry(`/blog/${photoboothComparison.slug}`, day("2026-12-16"), 0.6),
         entry("/blog/fuar-standi-aktivite-rehberi", day(codePageUpdated.fairs), 0.6),
         entry("/hizmetler/petshop-veteriner-etkinlikleri", day("2026-11-19"), 0.7),
         entry("/hizmetler/sevgililer-gunu-etkinlikleri", day("2026-11-23"), 0.7),

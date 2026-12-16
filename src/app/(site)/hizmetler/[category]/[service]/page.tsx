@@ -1,3 +1,4 @@
+import { photoboothComparison } from "@/lib/photobooth-comparison";
 import { isMomentoBallPage } from "@/lib/momento-ball";
 import { serviceReferences } from "@/lib/service-template/references";
 import { Metadata } from "next";
@@ -271,6 +272,11 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 saleHref={saleCounterpart ? `/urunler/${saleCounterpart.slug}` : undefined}
                 newYearPage={newYearPageForService(service.slug)}
             />}
+            {(isAiPhoto || serviceSlug === "photobooth-kirala") && (
+                <div className="ms-section">
+                    <Link href={`/blog/${photoboothComparison.slug}`} className="ms-pill ms-pill--line self-start">{photoboothComparison.title} ↗</Link>
+                </div>
+            )}
             {serviceSlug === "photobooth-kirala" && <section className="ms-section" aria-label="Photobooth kiralama teklifi"><h2 className="ms-h2">Etkinliğinize özel photobooth teklifi</h2><p className="ms-lede">Ekipman, çalışma süresi, baskı ve kurulum kapsamını birlikte belirleyelim.</p><Link href="/hizmetler/photobooth-kiralama-fiyatlari" className="ms-pill ms-pill--line">KİRALAMA FİYATINI BELİRLEYENLER ↗</Link></section>}
         </>
     );

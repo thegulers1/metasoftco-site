@@ -1,3 +1,4 @@
+import { photoboothComparison } from "@/lib/photobooth-comparison";
 import { Metadata } from "next";
 import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/db";
@@ -51,5 +52,5 @@ const getBlogPosts = unstable_cache(
 export default async function BlogPage() {
     const posts = await getBlogPosts();
 
-    return <InsightsIndexPrototype posts={posts} locale="tr" />;
+    return <InsightsIndexPrototype posts={[photoboothComparison, ...posts.filter((post) => post.slug !== photoboothComparison.slug)]} locale="tr" />;
 }
