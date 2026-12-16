@@ -108,12 +108,20 @@ export default async function CategoryHubPage({ params }: PageProps) {
                     ? { href: `/hizmetler/${categorySlug}/mirror-booth`, label: "Mirror Booth Kiralama" }
                     : undefined}
                 contentHtml={category.content}
-                services={category.services.map((service) => ({
-                    id: service.id,
-                    title: shortServiceTitle(service.title, service.homeTitle),
-                    image: service.image,
-                    href: `/hizmetler/${categorySlug}/${service.slug}`,
-                }))}
+                services={[
+                    ...(categorySlug === "photobooth-ve-fotograf-aktivasyonlari" ? [{
+                        id: "photo-mosaic-demo",
+                        title: "Canlı Fotoğraf Mozaik Duvarı",
+                        image: "/images/projeler/dynavit-kanyon/dynavit-baski-elde.webp",
+                        href: "/hizmetler/fotograf-mozaik-duvari",
+                    }] : []),
+                    ...category.services.map((service) => ({
+                        id: service.id,
+                        title: shortServiceTitle(service.title, service.homeTitle),
+                        image: service.image,
+                        href: `/hizmetler/${categorySlug}/${service.slug}`,
+                    })),
+                ]}
                 faqs={faqs}
                 updatedAt={category.updatedAt.toISOString()}
                 overrides={isSoftwareCategory(categorySlug) ? softwareCategoryCopy : undefined}
