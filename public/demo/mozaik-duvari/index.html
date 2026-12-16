@@ -10,35 +10,69 @@
 <main>
 <p class="brand">METASOFTCO · PİLOT</p>
 <h1>Canlı fotoğraf mozaiği</h1>
-<p>Katılımcı kareleri birer parça olarak ekrana düşer ve etkinlik ilerledikçe ortak görsel belirir. Örnek akışı oynatabilir veya kendi fotoğraflarınızı seçebilirsiniz. Seçilen dosyalar tarayıcıda işlenir.</p>
+<p>Katılımcı kareleri birer parça olarak ekrana düşer ve etkinlik ilerledikçe ortak görsel belirir. MetasoftCo proje fotoğraflarıyla hazırlanan örnek akışı oynatabilir veya kendi fotoğraflarınızı seçebilirsiniz. Seçilen dosyalar tarayıcıda işlenir.</p>
 <div class="controls"><button id="play">Örnek akışı oynat</button><label>Fotoğraf ekle <input id="photos" type="file" accept="image/*" multiple></label><button id="reset">Sıfırla</button></div>
-<canvas id="wall" width="960" height="480" aria-label="Fotoğraflarla oluşan örnek marka mozaiği">Canlı mozaik önizlemesi</canvas>
+<canvas id="wall" width="1440" height="640" aria-label="MetasoftCo proje fotoğraflarından oluşan mozaik">Canlı mozaik önizlemesi</canvas>
 <p id="status" aria-live="polite"></p>
 </main>
 <script>
 const wall=document.querySelector('#wall'), ctx=wall.getContext('2d'), status=document.querySelector('#status'), photos=document.querySelector('#photos');
-const cols=24, rows=12, size=40, total=cols*rows, mask=document.createElement('canvas');
-mask.width=cols; mask.height=rows;
+const cols=36, rows=16, size=40, total=cols*rows;
+const sampleUrls = [
+  "/images/projeler/dynavit-kanyon/dynavit-baski-elde-2.webp",
+  "/images/projeler/dynavit-kanyon/dynavit-kiosk-kanyon.webp",
+  "/images/projeler/dynavit-kanyon/dynavit-baski-elde.webp",
+  "/images/projeler/dynavit-kanyon/dynavit-voleybol-ai-gorsel.webp",
+  "/images/yilbasi/v/robophoto-480.webp",
+  "/images/yilbasi/v/360-video-480.webp",
+  "/images/yilbasi/v/ai-photo-kiosk-480.webp",
+  "/images/yilbasi/v/ai-portre-480.webp",
+  "/images/yilbasi/v/holiday-gift-wheel-480.webp",
+  "/images/yilbasi/v/holiday-mirror-booth-480.webp",
+  "/images/yilbasi/v/holiday-photobooth-480.webp",
+  "/images/yilbasi/v/kiosk-event-hero-480.webp",
+  "/images/yilbasi/v/kiosk-experience-480.webp",
+  "/images/yilbasi/v/momento-ball-480.webp",
+  "/images/yilbasi/v/photobooth-480.webp",
+  "/images/yilbasi/v/retro-01-480.webp",
+  "/images/yilbasi/v/retro-02-480.webp",
+  "/images/yilbasi/v/retro-03-480.webp",
+  "/images/yilbasi/v/retro-04-480.webp",
+  "/images/yilbasi/v/winter-01-480.webp",
+  "/images/yilbasi/v/winter-02-480.webp",
+  "/images/yilbasi/v/winter-03-480.webp"
+];
+const mask=document.createElement('canvas');
+mask.width=wall.width; mask.height=wall.height;
 const art=mask.getContext('2d');
-art.fillStyle='#fff'; art.font='bold 8px system-ui'; art.textAlign='center'; art.textBaseline='middle'; art.fillText('META',12,6.3,21);
-const pixels=art.getImageData(0,0,cols,rows).data;
-let timer, tiles=[], media=[], order=[], generation=0;
+art.fillStyle='rgba(231, 255, 92, .64)';
+art.font='900 205px system-ui, sans-serif';
+art.textAlign='center'; art.textBaseline='middle';
+art.fillText('METASOFTCO',wall.width/2,wall.height*.515,wall.width*.92);
+let timer, tiles=[], media=[], order=[], generation=0, samplePromise;
+function loadSamples(){
+  samplePromise ??= Promise.all(sampleUrls.map(async(url)=>{
+    const image=new Image();
+    image.src=url;
+    try{await image.decode();return image;}catch{return null;}
+  })).then(images=>images.filter(Boolean));
+  return samplePromise;
+}
 function draw(){
   ctx.fillStyle='#11141c'; ctx.fillRect(0,0,wall.width,wall.height);
   for(let i=0;i<total;i++){
-    const x=i%cols*size,y=Math.floor(i/cols)*size, tile=tiles[i], lit=pixels[i*4+3]>96;
-    ctx.fillStyle=tile===undefined?'#1c202c':lit?'#dce853':'#29354e';
-    ctx.fillRect(x+1,y+1,size-2,size-2);
-    if(tile===undefined)continue;
-    if(tile){
-      const crop=Math.min(tile.width,tile.height);
-      ctx.drawImage(tile,(tile.width-crop)/2,(tile.height-crop)/2,crop,crop,x+1,y+1,size-2,size-2);
-      ctx.fillStyle=lit?'rgba(221,237,64,.64)':'rgba(22,31,53,.73)';
-    }else{
-      ctx.fillStyle=lit?'rgba(255,255,245,.18)':'rgba(131,161,240,.15)';
+    const x=i%cols*size,y=Math.floor(i/cols)*size, tile=tiles[i];
+    const edge=size-1;
+    if(!tile){
+      ctx.fillStyle='#1b202c';
+      ctx.fillRect(x+1,y+1,edge,edge);
+      continue;
     }
-    const n=tile?size-2:8+(i*13)%25;
-    ctx.fillRect(x+1,y+1,n,tile?size-2:18+(i*7)%19);
+    const crop=Math.min(tile.width,tile.height);
+    ctx.drawImage(tile,(tile.width-crop)/2,(tile.height-crop)/2,crop,crop,x+1,y+1,edge,edge);
+    ctx.fillStyle='rgba(7, 13, 29, .48)';
+    ctx.fillRect(x+1,y+1,edge,edge);
+    ctx.drawImage(mask,x+1,y+1,edge,edge,x+1,y+1,edge,edge);
   }
 }
 function reset(){
@@ -48,23 +82,36 @@ function reset(){
   draw(); status.textContent='Mozaik hazır. Fotoğraf eklendikçe dolacak.';
 }
 document.querySelector('#reset').onclick=()=>{photos.value='';reset();};
-document.querySelector('#play').onclick=()=>{
+document.querySelector('#play').onclick=async()=>{
   reset();
-  let count=0;
+  const current=generation;
+  status.textContent='Proje fotoğrafları yükleniyor…';
+  const samples=await loadSamples();
+  if(current!==generation)return;
+  if(!samples.length){
+    status.textContent='Proje fotoğrafları yüklenemedi. Tekrar deneyin.';
+    samplePromise=undefined;
+    return;
+  }
   const batch=matchMedia('(prefers-reduced-motion: reduce)').matches?total:12;
   function step(){
-    for(let i=0;i<batch&&order.length;i++){tiles[order.pop()]=null;count++;}
+    for(let i=0;i<batch&&order.length;i++){
+      const index=order.pop();
+      const row=Math.floor(index/cols);
+      tiles[index]=samples[(index+row*7)%samples.length];
+    }
     draw();
-    if(!order.length){clearInterval(timer);status.textContent='Örnek mozaik tamamlandı.';}
+    status.textContent=order.length?`${total-order.length} / ${total} fotoğraf karesi yerleşti.`:'METASOFTCO mozaiği tamamlandı.';
+    if(!order.length)clearInterval(timer);
   }
-  status.textContent='Örnek kareler ekleniyor…'; step();
-  if(order.length)timer=setInterval(step,120);
+  step();
+  if(order.length)timer=setInterval(step,135);
 };
 photos.onchange=async()=>{
   const files=Array.from(photos.files); photos.value='';
   clearInterval(timer);
   if(!order.length)reset();
-  const current=generation;
+  const current=++generation;
   let added=0;
   for(const file of files){
     if(current!==generation||!order.length)break;
