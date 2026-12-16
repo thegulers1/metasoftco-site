@@ -58,6 +58,28 @@ function loadSamples(){
   })).then(images=>images.filter(Boolean));
   return samplePromise;
 }
+function arrangeSamples(samples){
+  const layout=[];
+  const usage=new Map(samples.map(image=>[image,0]));
+  for(let index=0;index<total;index++){
+    const row=Math.floor(index/cols), col=index%cols;
+    const nearby=new Set();
+    for(let dy=-2;dy<=0;dy++){
+      for(let dx=-2;dx<=2;dx++){
+        if((dy===0&&dx>=0)||row+dy<0||col+dx<0||col+dx>=cols)continue;
+        nearby.add(layout[(row+dy)*cols+col+dx]);
+      }
+    }
+    const available=samples.filter(image=>!nearby.has(image));
+    const candidates=available.length?available:samples;
+    const leastUsed=Math.min(...candidates.map(image=>usage.get(image)));
+    const choices=candidates.filter(image=>usage.get(image)<=leastUsed+1);
+    const image=choices[Math.floor(Math.random()*choices.length)];
+    layout.push(image);
+    usage.set(image,usage.get(image)+1);
+  }
+  return layout;
+}
 function draw(){
   ctx.fillStyle='#11141c'; ctx.fillRect(0,0,wall.width,wall.height);
   for(let i=0;i<total;i++){
@@ -93,12 +115,12 @@ document.querySelector('#play').onclick=async()=>{
     samplePromise=undefined;
     return;
   }
+  const layout=arrangeSamples(samples);
   const batch=matchMedia('(prefers-reduced-motion: reduce)').matches?total:12;
   function step(){
     for(let i=0;i<batch&&order.length;i++){
       const index=order.pop();
-      const row=Math.floor(index/cols);
-      tiles[index]=samples[(index+row*7)%samples.length];
+      tiles[index]=layout[index];
     }
     draw();
     status.textContent=order.length?`${total-order.length} / ${total} fotoğraf karesi yerleşti.`:'METASOFTCO mozaiği tamamlandı.';
