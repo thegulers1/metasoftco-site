@@ -111,6 +111,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         entry("/sektorel-cozumler", sectorList, 0.4), entry("/en/sector-solutions", sectorList, 0.4),
         entry("/hizmetler/kurumsal-etkinlik-teknolojisi", day(codePageUpdated.corporate), 0.7),
         entry("/hizmetler/fuar-aktivasyonlari", day(codePageUpdated.fairs), 0.6),
+        entry("/blog/fuar-standi-aktivite-rehberi", day(codePageUpdated.fairs), 0.6),
         entry("/hizmetler/petshop-veteriner-etkinlikleri", day("2026-11-19"), 0.7),
         entry("/hizmetler/sevgililer-gunu-etkinlikleri", day("2026-11-23"), 0.7),
         entry("/hizmetler/ramazan-etkinlikleri", day(codePageUpdated.ramadan), 0.7),

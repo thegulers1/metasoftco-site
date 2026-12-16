@@ -44,6 +44,7 @@ function FairActivationOptions() {
                 <h2 className="ms-h2" id="fuar-hedefleri">Fuar standınızın hedefi ne?</h2>
                 <p className="ms-lede">Standınızın ölçülerini, fuar süresini ve beklenen ziyaretçi sayısını paylaşın. Alan, istasyon sayısı ve saha planını hedefinize göre netleştirelim.</p>
             </div>
+            <Link href="/blog/fuar-standi-aktivite-rehberi" className="ms-pill ms-pill--line">Fuar standı aktivite rehberini okuyun ↗</Link>
             <div className="ms-cards">
                 {activationPaths.map((option) => (
                     <article className="ms-card" key={option.title}>

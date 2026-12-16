@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canlı Fotoğraf Mozaiği | MetasoftCo Pilot</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0;padding:clamp(20px,5vw,72px);background:radial-gradient(ellipse at top left,#1c2645,#090a0e 55%);color:#f6f5ef;font:16px/1.5 system-ui;min-height:100vh}main{max-width:1040px;margin:auto}h1{font-size:clamp(34px,6vw,72px);line-height:1;margin:.25em 0}.brand{color:#ecff41;font-weight:700}p{max-width:65ch}canvas{width:100%;height:auto;display:block;border:1px solid #353846;border-radius:16px;background:#11141c}.controls{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}button,label{border:1px solid #666b7c;color:inherit;background:#171a24;padding:10px 16px;border-radius:24px;font:inherit;cursor:pointer}button:first-child{background:#ecff41;color:#10110a;border-color:transparent}button:focus-visible,label:focus-within{outline:2px solid #ecff41;outline-offset:3px}input{max-width:100%}
+</style>
+<main>
+<p class="brand">METASOFTCO · PİLOT</p>
+<h1>Canlı fotoğraf mozaiği</h1>
+<p>Katılımcı kareleri birer parça olarak ekrana düşer ve etkinlik ilerledikçe ortak görsel belirir. Örnek akışı oynatabilir veya kendi fotoğraflarınızı seçebilirsiniz. Seçilen dosyalar tarayıcıda işlenir.</p>
+<div class="controls"><button id="play">Örnek akışı oynat</button><label>Fotoğraf ekle <input id="photos" type="file" accept="image/*" multiple></label><button id="reset">Sıfırla</button></div>
+<canvas id="wall" width="960" height="480" aria-label="Fotoğraflarla oluşan örnek marka mozaiği">Canlı mozaik önizlemesi</canvas>
+<p id="status" aria-live="polite"></p>
+</main>
+<script>
+const wall=document.querySelector('#wall'), ctx=wall.getContext('2d'), status=document.querySelector('#status'), photos=document.querySelector('#photos');
+const cols=24, rows=12, size=40, total=cols*rows, mask=document.createElement('canvas');
+mask.width=cols; mask.height=rows;
+const art=mask.getContext('2d');
+art.fillStyle='#fff'; art.font='bold 8px system-ui'; art.textAlign='center'; art.textBaseline='middle'; art.fillText('META',12,6.3,21);
+const pixels=art.getImageData(0,0,cols,rows).data;
+let timer, tiles=[], media=[], order=[], generation=0;
+function draw(){
+  ctx.fillStyle='#11141c'; ctx.fillRect(0,0,wall.width,wall.height);
+  for(let i=0;i<total;i++){
+    const x=i%cols*size,y=Math.floor(i/cols)*size, tile=tiles[i], lit=pixels[i*4+3]>96;
+    ctx.fillStyle=tile===undefined?'#1c202c':lit?'#dce853':'#29354e';
+    ctx.fillRect(x+1,y+1,size-2,size-2);
+    if(tile===undefined)continue;
+    if(tile){
+      const crop=Math.min(tile.width,tile.height);
+      ctx.drawImage(tile,(tile.width-crop)/2,(tile.height-crop)/2,crop,crop,x+1,y+1,size-2,size-2);
+      ctx.fillStyle=lit?'rgba(221,237,64,.64)':'rgba(22,31,53,.73)';
+    }else{
+      ctx.fillStyle=lit?'rgba(255,255,245,.18)':'rgba(131,161,240,.15)';
+    }
+    const n=tile?size-2:8+(i*13)%25;
+    ctx.fillRect(x+1,y+1,n,tile?size-2:18+(i*7)%19);
+  }
+}
+function reset(){
+  clearInterval(timer); generation++; for(const image of media) image.close();
+  media=[]; tiles=[]; order=Array.from({length:total},(_,i)=>i);
+  for(let i=total-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  draw(); status.textContent='Mozaik hazır. Fotoğraf eklendikçe dolacak.';
+}
+document.querySelector('#reset').onclick=()=>{photos.value='';reset();};
+document.querySelector('#play').onclick=()=>{
+  reset();
+  let count=0;
+  const batch=matchMedia('(prefers-reduced-motion: reduce)').matches?total:12;
+  function step(){
+    for(let i=0;i<batch&&order.length;i++){tiles[order.pop()]=null;count++;}
+    draw();
+    if(!order.length){clearInterval(timer);status.textContent='Örnek mozaik tamamlandı.';}
+  }
+  status.textContent='Örnek kareler ekleniyor…'; step();
+  if(order.length)timer=setInterval(step,120);
+};
+photos.onchange=async()=>{
+  const files=Array.from(photos.files); photos.value='';
+  clearInterval(timer);
+  if(!order.length)reset();
+  const current=generation;
+  let added=0;
+  for(const file of files){
+    if(current!==generation||!order.length)break;
+    try{
+      const image=await createImageBitmap(file,{resizeWidth:120,resizeHeight:120,resizeQuality:'medium'});
+      if(current!==generation){image.close();break;}
+      media.push(image);tiles[order.pop()]=image;added++;
+    }catch{}
+  }
+  if(current!==generation)return;
+  draw();status.textContent=added?added+' fotoğraf eklendi. '+(total-order.length)+' / '+total+' kare dolu.':'Okunabilir bir fotoğraf eklenemedi.';
+};
+reset();
+</script>
+</html>
