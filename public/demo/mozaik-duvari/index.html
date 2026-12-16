@@ -5,13 +5,13 @@
 <title>Canlı Fotoğraf Mozaiği | MetasoftCo Pilot</title>
 <meta name="robots" content="noindex">
 <style>
-*{box-sizing:border-box}body{margin:0;padding:clamp(20px,5vw,72px);background:radial-gradient(ellipse at top left,#1c2645,#090a0e 55%);color:#f6f5ef;font:16px/1.5 system-ui;min-height:100vh}main{max-width:1040px;margin:auto}h1{font-size:clamp(34px,6vw,72px);line-height:1;margin:.25em 0}.brand{color:#ecff41;font-weight:700}p{max-width:65ch}canvas{width:100%;height:auto;display:block;border:1px solid #353846;border-radius:16px;background:#11141c}.controls{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}button,label{border:1px solid #666b7c;color:inherit;background:#171a24;padding:10px 16px;border-radius:24px;font:inherit;cursor:pointer}button:first-child{background:#ecff41;color:#10110a;border-color:transparent}button:focus-visible,label:focus-within{outline:2px solid #ecff41;outline-offset:3px}input{max-width:100%}
+*{box-sizing:border-box}body{margin:0;padding:clamp(20px,5vw,72px);background:radial-gradient(ellipse at top left,#1c2645,#090a0e 55%);color:#f6f5ef;font:16px/1.5 system-ui;min-height:100vh}main{max-width:1040px;margin:auto}h1{font-size:clamp(34px,6vw,72px);line-height:1;margin:.25em 0}.brand{color:#ecff41;font-weight:700}p{max-width:65ch}canvas{width:100%;height:auto;display:block;border:1px solid #353846;border-radius:16px;background:#11141c}.controls{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}button,label{border:1px solid #666b7c;color:inherit;background:#171a24;padding:10px 16px;border-radius:24px;font:inherit;cursor:pointer}button:first-child{background:#ecff41;color:#10110a;border-color:transparent}button:focus-visible,label:focus-within{outline:2px solid #ecff41;outline-offset:3px}.upload{position:relative;display:inline-flex;align-items:center;gap:8px}.upload:hover,button:hover{border-color:#ecff41}.upload input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.upload svg{width:18px;height:18px;flex:none}
 </style>
 <main>
 <p class="brand">METASOFTCO · PİLOT</p>
 <h1>Canlı fotoğraf mozaiği</h1>
 <p>Katılımcı kareleri birer parça olarak ekrana düşer ve etkinlik ilerledikçe ortak görsel belirir. MetasoftCo proje fotoğraflarıyla hazırlanan örnek akışı oynatabilir veya kendi fotoğraflarınızı seçebilirsiniz. Seçilen dosyalar tarayıcıda işlenir.</p>
-<div class="controls"><button id="play">Örnek akışı oynat</button><label>Fotoğraf ekle <input id="photos" type="file" accept="image/*" multiple></label><button id="reset">Sıfırla</button></div>
+<div class="controls"><button id="play">Örnek akışı oynat</button><label class="upload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Fotoğraf ekle</span><input id="photos" type="file" accept="image/*" multiple></label><button id="reset">Sıfırla</button></div>
 <canvas id="wall" width="1440" height="640" aria-label="MetasoftCo proje fotoğraflarından oluşan mozaik">Canlı mozaik önizlemesi</canvas>
 <p id="status" aria-live="polite"></p>
 </main>
