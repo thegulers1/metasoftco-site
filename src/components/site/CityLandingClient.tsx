@@ -47,6 +47,7 @@ interface CityLandingClientProps {
     kicker?: string;
     /** Analytics location for the quote button. */
     location?: string;
+    afterHero?: React.ReactNode;
 }
 
 const copy = {
@@ -63,7 +64,7 @@ function AlternateUrlSetter({ trUrl, enUrl }: { trUrl: string; enUrl: string }) 
 }
 
 /** City and audience landing pages (SectorPage records), in the October 2026 design. */
-export default function CityLandingClient({ page, images, districts, faq, relatedServices, lang, trUrl, enUrl, parent, kicker, location = "city_landing" }: CityLandingClientProps) {
+export default function CityLandingClient({ page, images, districts, faq, relatedServices, lang, trUrl, enUrl, parent, kicker, location = "city_landing", afterHero }: CityLandingClientProps) {
     const t = copy[lang];
     const h1 = (lang === "en" ? (page.h1_en || page.h1) : page.h1) || page.title;
     const excerpt = lang === "en" ? (page.excerpt_en || page.excerpt) : page.excerpt;
@@ -94,6 +95,8 @@ export default function CityLandingClient({ page, images, districts, faq, relate
                     </div>
                 </div>
             </section>
+
+            {afterHero}
 
             {about && (
                 <section className="ms-section" aria-labelledby="ms-city-details">

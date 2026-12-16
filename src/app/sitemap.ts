@@ -36,7 +36,7 @@ const codePageUpdated = {
     legal: "2026-10-16",
     industry: "2026-11-18",
     corporate: "2026-11-23",
-    fairs: "2026-11-23",
+    fairs: "2026-12-16",
     ramadan: "2026-11-10",
     newYear: "2026-11-02",
     /** /hizmetler/yilbasi-<urun>-kiralama pages (src/lib/new-year-products.ts). */

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Metadata } from "next";
 import { landingServiceSchema } from "@/lib/service-schema";
 import { notFound } from "next/navigation";
@@ -10,6 +11,59 @@ import { isEnglishSectorPagePublishable } from "@/lib/publication";
 export const dynamic = "force-dynamic";
 
 const SLUG = "fuar-aktivasyonlari";
+
+const activationPaths = [
+    {
+        title: "Standınıza ziyaretçi çekin",
+        description: "Dijital çark veya kısa bir refleks oyunu ile ziyaretçiye standınıza uğramak için görünür bir neden verin.",
+        planning: "Stant girişinde oyunun görülebileceği bir alan ve geçişi kapatmayacak bir sıra planlayalım. Tur süresini ziyaretçi yoğunluğuna göre seçelim.",
+        delivery: "Markalı oyun ekranı, kurulum ve etkinlik günü saha desteği.",
+        project: { title: "Pegasus · Dijital Hediye Çarkı", slug: "pegasus-hava-yollari-x-dijital-hediye-carki-aktivasyonu" },
+    },
+    {
+        title: "Paylaşılabilir marka içeriği üretin",
+        description: "AI Photobooth ile ziyaretçiye markanıza özel bir portre verin. Misafir görselini QR ile alabilir, baskıyı da teklifinize ekleyebilirsiniz.",
+        planning: "Çekim noktası, kiosk önü sıra alanı ve varsa baskı masası için stant planınızı paylaşın. Yoğun saatlere göre istasyon sayısını belirleyelim.",
+        delivery: "Markalı görsel tasarımı, kiosk, QR ile dijital teslim ve saha desteği.",
+        project: { title: "Castrol EDGE · AI Photo Kiosk", slug: "castrol-edge-x-ai-photo-kiosk-yapay-zek-fotograf-deneyimi" },
+    },
+    {
+        title: "Satış ekibinize potansiyel müşteri aktarın",
+        description: "Bir oyun veya fotoğraf deneyimine isteğe bağlı kayıt adımı ekleyin. Kayıtları size özel panelden takip edip Excel veya CSV olarak dışa aktarın.",
+        planning: "Hangi bilgilerin toplanacağını, formu kimin yöneteceğini ve ziyaretçinin ayırabileceği süreyi etkinlik öncesi belirleyelim.",
+        delivery: "Kayıt formu, izleme paneli ve dışa aktarılabilir kayıtlar.",
+        project: { title: "Enerjisa · Quiz uygulaması örneği", slug: "enerjisa-quiz-uygulamasi" },
+        details: { title: "Data Capture ve CRM kapsamı", href: "/hizmetler/data-capture-crm" },
+    },
+] as const;
+
+function FairActivationOptions() {
+    return (
+        <section className="ms-section" aria-labelledby="fuar-hedefleri">
+            <div className="ms-head">
+                <h2 className="ms-h2" id="fuar-hedefleri">Fuar standınızın hedefi ne?</h2>
+                <p className="ms-lede">Standınızın ölçülerini, fuar süresini ve beklenen ziyaretçi sayısını paylaşın. Alan, istasyon sayısı ve saha planını hedefinize göre netleştirelim.</p>
+            </div>
+            <div className="ms-cards">
+                {activationPaths.map((option) => (
+                    <article className="ms-card" key={option.title}>
+                        <h3 className="ms-card__title">{option.title}</h3>
+                        <div className="ms-card__body">
+                            <p>{option.description}</p>
+                            <p><strong>Alan ve süre:</strong> {option.planning}</p>
+                            <p><strong>Teslimat:</strong> {option.delivery}</p>
+                        </div>
+                        <div className="ms-actions">
+                            <Link href={`/projeler/${option.project.slug}`} className="ms-pill ms-pill--line">{option.project.title} ↗</Link>
+                            {"details" in option && <Link href={option.details.href} className="ms-pill ms-pill--line">{option.details.title} ↗</Link>}
+                            <Link href={`/iletisim?urun=${encodeURIComponent(`Fuar aktivasyonu: ${option.title}`)}`} className="ms-pill ms-pill--acc">Bu seçenek için teklif al ↗</Link>
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </section>
+    );
+}
 
 async function getPage() {
     return prisma.sectorPage.findUnique({ where: { slug: SLUG } });
@@ -92,6 +146,9 @@ export default async function FuarAktivasyonlariPage() {
                 districts={districts}
                 faq={faq}
                 relatedServices={relatedServices}
+                afterHero={<FairActivationOptions />}
+                kicker="FUAR AKTİVASYONLARI"
+                location="fair_activations"
                 lang="tr"
                 trUrl={`/hizmetler/${SLUG}`}
                 enUrl={enUrl}
