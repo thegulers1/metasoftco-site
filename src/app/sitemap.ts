@@ -1,3 +1,4 @@
+import { photoMosaicGuideHref } from "@/lib/photo-mosaic-guide";
 import { fairLeadGuideHref } from "@/lib/fair-lead-guide";
 import { photoboothComparison } from "@/lib/photobooth-comparison";
 import { MetadataRoute } from "next";
@@ -115,6 +116,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         entry("/hizmetler/fotograf-mozaik-duvari", day("2026-12-16"), 0.6),
         entry("/hizmetler/fuar-aktivasyonlari", day(codePageUpdated.fairs), 0.6),
         entry(fairLeadGuideHref, day("2026-12-18"), 0.6),
+        entry(photoMosaicGuideHref, day("2026-12-18"), 0.6),
         entry(`/blog/${photoboothComparison.slug}`, day("2026-12-16"), 0.6),
         entry("/blog/fuar-standi-aktivite-rehberi", day(codePageUpdated.fairs), 0.6),
         entry("/hizmetler/petshop-veteriner-etkinlikleri", day("2026-11-19"), 0.7),

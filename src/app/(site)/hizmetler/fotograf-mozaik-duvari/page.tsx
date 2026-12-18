@@ -1,3 +1,4 @@
+import { photoMosaicGuideHref } from "@/lib/photo-mosaic-guide";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
@@ -37,6 +38,7 @@ export default async function PhotoMosaicPage({ searchParams }: { searchParams: 
             <div className="ms-actions">
                 <Link href="/iletisim?urun=Foto%C4%9Fraf%20Mozaik%20Duvar%C4%B1" className="ms-pill ms-pill--acc">Etkinliğiniz için bilgi alın ↗</Link>
                 <Link href="/hizmetler/fuar-aktivasyonlari" className="ms-pill ms-pill--line">Fuar aktivasyonlarına göz atın ↗</Link>
+                {!liveSession && <Link href={photoMosaicGuideHref} className="ms-hero__jump">Mozaik duvarı nasıl çalışır? ↗</Link>}
             </div>
         </article>
     );

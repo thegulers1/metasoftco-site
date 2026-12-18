@@ -1,3 +1,4 @@
+import { photoMosaicGuide } from "@/lib/photo-mosaic-guide";
 import { fairLeadGuide } from "@/lib/fair-lead-guide";
 import { photoboothComparison } from "@/lib/photobooth-comparison";
 import { Metadata } from "next";
@@ -53,5 +54,7 @@ const getBlogPosts = unstable_cache(
 export default async function BlogPage() {
     const posts = await getBlogPosts();
 
-    return <InsightsIndexPrototype posts={[fairLeadGuide, photoboothComparison, ...posts.filter((post) => post.slug !== fairLeadGuide.slug && post.slug !== photoboothComparison.slug)]} locale="tr" />;
+    const guides = [photoMosaicGuide, fairLeadGuide, photoboothComparison];
+    const publishedPosts = posts.filter((post) => !guides.some((guide) => guide.slug === post.slug));
+    return <InsightsIndexPrototype posts={[...guides, ...publishedPosts]} locale="tr" />;
 }
