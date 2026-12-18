@@ -74,7 +74,7 @@ function CoverSlide({ deck, full, pageNo }: { deck: Deck; full: Deck; pageNo: nu
             {deck.coverImage && (
                 <>
                     <div className="pz-cover__hex">
-                        <img src={deck.coverImage} alt="" />
+                        <img src={deck.coverImage} alt="AI Photobooth etkinliğinde canlı katılım" />
                     </div>
                     <div className="pz-cover__tag">Canlı katılım · AI Photobooth</div>
                 </>
@@ -256,7 +256,7 @@ function ServiceSlide({
                         <img
                             key={item.url}
                             src={item.url}
-                            alt={i === 0 ? service.title : ""}
+                            alt={i === 0 ? `${service.title} etkinlik uygulaması` : `${service.title} etkinlik uygulaması, görsel ${i + 1}`}
                             loading={loading}
                             style={{ left: `${item.x}cqw`, top: `${item.y}cqw`, width: `${item.w}cqw`, height: `${item.h}cqw` }}
                         />
