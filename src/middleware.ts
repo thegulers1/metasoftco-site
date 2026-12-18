@@ -25,6 +25,7 @@ const READ_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 function isProtectedApiWrite(request: NextRequest) {
     const { pathname } = request.nextUrl;
     if (!pathname.startsWith("/api/") || READ_METHODS.has(request.method)) return false;
+    if (request.method === "POST" && /^\/api\/mozaik\/[0-9a-f-]{36}\/upload$/.test(pathname)) return false;
     return !PUBLIC_API_WRITES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
 }
 

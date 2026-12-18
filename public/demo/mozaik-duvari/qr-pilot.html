@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>QR Mozaik Pilotu | MetasoftCo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:clamp(20px,5vw,60px);color:#f6f5ef;background:#10131b;font:16px/1.5 system-ui}main{max-width:960px;margin:auto}a{color:#edfd46}button,input::file-selector-button{border:0;border-radius:24px;background:#edfd46;color:#10131b;padding:9px 15px;font:inherit;cursor:pointer}button:disabled{opacity:.6}.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:16px}.items img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.items button{margin-top:6px;margin-right:5px}.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center} [hidden]{display:none!important}
+</style>
+<main>
+<a href="/hizmetler/fotograf-mozaik-duvari">← Mozaik Duvarı</a>
+<h1 id="title">QR mozaik pilotu</h1>
+<p id="description"></p>
+<form id="upload" hidden><label>Fotoğraf seç <input type="file" accept="image/*" required></label> <button>Gönder</button></form>
+<div id="staff" hidden>
+<div class="actions"><button id="start">Test oturumu başlat</button><a href="/editpanel">Site yönetimine giriş</a></div>
+<div id="controls" hidden>
+<p><a id="wall" target="_blank" rel="noopener">Mozaik duvarını aç ↗</a></p>
+<button id="close">Oturumu kapat ve fotoğrafları sil</button>
+<h2>Onay bekleyen fotoğraflar</h2>
+<div class="items" id="items"></div>
+</div>
+</div>
+<p id="status" role="status"></p>
+</main>
+<script>
+const params=new URLSearchParams(location.search), guest=params.get('guest');
+let session=params.get('session'), lastIds=null;
+const byId=id=>document.getElementById(id), status=byId('status');
+const valid=id=>/^[0-9a-f-]{36}$/.test(id??'');
+const endpoint=action=>'/api/mozaik/'+session+'/'+action;
+async function post(url,options={}){
+ const response=await fetch(url,{method:'POST',headers:{'X-Mosaic-Pilot':'1',...options.headers},body:options.body});
+ const data=await response.json();
+ if(!response.ok)throw Error(data.error??'İşlem tamamlanamadı.');
+ return data;
+}
+if(guest){
+ byId('title').textContent='Mozaik duvarına fotoğraf ekle';
+ byId('description').textContent='Fotoğrafın ekip onayından sonra ortak ekranda gösterilir. Oturum kapanınca fotoğraflar silinir.';
+ byId('upload').hidden=!valid(session)||!valid(guest);
+ if(byId('upload').hidden)status.textContent='Gönderim bağlantısı geçersiz.';
+ byId('upload').onsubmit=async event=>{
+  event.preventDefault();
+  const form=event.currentTarget, button=form.querySelector('button');button.disabled=true;
+  try{
+   status.textContent='Fotoğraf hazırlanıyor…';
+   const image=await createImageBitmap(form.querySelector('input').files[0]);
+   const scale=Math.min(1,540/Math.max(image.width,image.height));
+   const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));
+   canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);image.close();
+   const body=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.75));
+   if(!body)throw Error('Fotoğraf hazırlanamadı.');
+   await post(endpoint('upload'),{headers:{'Content-Type':'image/jpeg','X-Mosaic-Guest':guest},body});
+   form.reset();status.textContent='Fotoğrafın onay için gönderildi.';
+  }catch(error){status.textContent=error.message;}finally{button.disabled=false;}
+ };
+}else{
+ byId('staff').hidden=false;
+ byId('description').textContent='Bu ekran site yönetimine giriş yapmış ekip için. Yeni bir oturum açıp duvardaki QR kodunu telefonla okutun.';
+ function showSession(){
+  byId('controls').hidden=!valid(session);
+  byId('start').hidden=valid(session);
+  if(valid(session))byId('wall').href='/hizmetler/fotograf-mozaik-duvari?oturum='+session;
+ }
+ byId('start').onclick=async()=>{
+  const button=byId('start');button.disabled=true;
+  try{({session}=await post('/api/mozaik/start'));history.replaceState(null,'','?session='+session);lastIds=null;status.textContent='Test oturumu açıldı.';showSession();}
+  catch(error){status.textContent=error.message;}finally{button.disabled=false;}
+ };
+ byId('close').onclick=async()=>{
+  if(!confirm('Oturumu kapatıp tüm fotoğrafları silmek istiyor musunuz?'))return;
+  try{await post(endpoint('close'));session=null;history.replaceState(null,'',location.pathname);byId('items').replaceChildren();showSession();status.textContent='Oturum kapatıldı.';}
+  catch(error){status.textContent=error.message;}
+ };
+ async function refresh(){
+  try{
+   if(!valid(session))return;
+   const current=session,response=await fetch(endpoint('pending'));
+   if(current!==session)return;
+   if(response.status===404){session=null;showSession();status.textContent='Oturum kapalı veya süresi doldu.';return;}
+   if(!response.ok){status.textContent='Onay kuyruğu için site yönetimine giriş yapın.';return;}
+   const ids=await response.json(), key=ids.join(',');
+   if(key===lastIds)return;lastIds=key;
+   byId('items').replaceChildren(...ids.map(id=>{
+    const card=document.createElement('div'), image=new Image();image.src=endpoint('photo/'+id);image.alt='Onay bekleyen fotoğraf';card.append(image);
+    for(const [action,label] of [['approve','Onayla'],['discard','Sil']]){
+     const button=document.createElement('button');button.textContent=label;
+     button.onclick=async()=>{button.disabled=true;try{await post(endpoint(action+'/'+id));card.remove();}catch(error){status.textContent=error.message;button.disabled=false;}};
+     card.append(button);
+    }
+    return card;
+   }));
+  }catch{status.textContent='Bağlantı bekleniyor…';}
+  finally{setTimeout(refresh,1500);}
+ }
+ showSession();refresh();
+}
+</script>
+</html>

@@ -21,7 +21,10 @@
 </main>
 <script>
 const wall=document.querySelector('#wall'), ctx=wall.getContext('2d'), status=document.querySelector('#status'), photos=document.querySelector('#photos');
-const cols=36, rows=16, size=40, total=cols*rows;
+const session=new URLSearchParams(location.search).get('session');
+const live=/^[0-9a-f-]{36}$/.test(session??'');
+const cols=live?20:36, rows=live?5:16, size=live?72:40, total=cols*rows;
+if(live)wall.height=rows*size;
 const sampleUrls = [
   "/images/projeler/dynavit-kanyon/dynavit-baski-elde-2.webp",
   "/images/projeler/dynavit-kanyon/dynavit-kiosk-kanyon.webp",
@@ -86,6 +89,7 @@ function arrangeSamples(samples){
 }
 function draw(){
   ctx.fillStyle='#11141c'; ctx.fillRect(0,0,wall.width,wall.height);
+  const showWordmark=!live||tiles.filter(Boolean).length===total;
   for(let i=0;i<total;i++){
     const x=i%cols*size,y=Math.floor(i/cols)*size, tile=tiles[i];
     const edge=size-1;
@@ -98,7 +102,7 @@ function draw(){
     ctx.drawImage(tile,(tile.width-crop)/2,(tile.height-crop)/2,crop,crop,x+1,y+1,edge,edge);
     ctx.fillStyle='rgba(7, 13, 29, .48)';
     ctx.fillRect(x+1,y+1,edge,edge);
-    ctx.drawImage(mask,x+1,y+1,edge,edge,x+1,y+1,edge,edge);
+    if(showWordmark)ctx.drawImage(mask,x+1,y+1,edge,edge,x+1,y+1,edge,edge);
   }
 }
 function reset(){
@@ -151,5 +155,36 @@ photos.onchange=async()=>{
   draw();status.textContent=added?added+' fotoğraf eklendi. '+(total-order.length)+' / '+total+' kare dolu.':'Okunabilir bir fotoğraf eklenemedi.';
 };
 reset();
+if(live){
+  document.querySelector('.controls').hidden=true;
+  document.querySelector('.controls').style.display='none';
+  const api='/api/mozaik/'+session;
+  const qr=new Image(108,108);qr.src=api+'/qr';qr.alt='Fotoğraf göndermek için QR kod';
+  qr.style.cssText='display:block;margin:12px 0;border-radius:6px';
+  wall.before(qr);
+  const loaded=new Map();
+  async function updateWall(){
+    try{
+      const response=await fetch(api+'/wall');
+      if(response.status===404){qr.hidden=true;tiles=[];loaded.clear();draw();status.textContent='Oturum kapalı veya süresi doldu.';return;}
+      if(!response.ok)throw Error();
+      const approved=await response.json();
+      const entries=await Promise.all(approved.map(async({photo,slot})=>{
+        if(!loaded.has(photo)){
+          const image=new Image();image.src=api+'/photo/'+photo;
+          try{await image.decode();loaded.set(photo,image);}catch{return null;}
+        }
+        return [slot,loaded.get(photo)];
+      }));
+      tiles=[];
+      for(const entry of entries)if(entry)tiles[entry[0]]=entry[1];
+      draw();
+      const count=tiles.filter(Boolean).length;
+      status.textContent=count===total?'METASOFTCO mozaiği tamamlandı.':count+' / '+total+' kare dolu.';
+    }catch{status.textContent='Bağlantı bekleniyor…';}
+    setTimeout(updateWall,1500);
+  }
+  updateWall();
+}
 </script>
 </html>

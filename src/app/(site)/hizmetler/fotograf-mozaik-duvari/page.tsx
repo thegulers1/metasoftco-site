@@ -11,7 +11,10 @@ export const metadata: Metadata = {
     alternates: { canonical: `${siteConfig.url}/hizmetler/fotograf-mozaik-duvari` },
 };
 
-export default function PhotoMosaicPage() {
+export default async function PhotoMosaicPage({ searchParams }: { searchParams: Promise<{ oturum?: string }> }) {
+    const { oturum } = await searchParams;
+    const liveSession = typeof oturum === "string" && /^[0-9a-f-]{36}$/.test(oturum) ? oturum : null;
+    const demoUrl = liveSession ? `/demo/mozaik-duvari/index.html?embed=1&session=${liveSession}` : "/demo/mozaik-duvari/index.html?embed=1";
     return (
         <article className="ms-section mx-auto max-w-[1440px] pt-28">
             <nav className="ms-mono flex flex-wrap gap-3" aria-label="Sayfa konumu">
@@ -25,10 +28,12 @@ export default function PhotoMosaicPage() {
             </div>
             <iframe
                 title="Canlı fotoğraf mozaik duvarı demosu"
-                src="/demo/mozaik-duvari/index.html?embed=1"
+                src={demoUrl}
                 className="block w-full rounded-2xl border border-white/15 bg-[#11141c] h-[clamp(320px,calc(43vw+175px),690px)]"
             />
-            <p className="ms-lede">Proje fotoğraflarımızla örnek akışı oynatın veya kendi fotoğraflarınızı ekleyin. Seçilen dosyalar tarayıcınızda işlenir.</p>
+            {liveSession
+                ? <p className="ms-lede">QR kodu okutun. Fotoğraflar ekip onayından sonra duvara yerleşir.</p>
+                : <p className="ms-lede">Proje fotoğraflarımızla örnek akışı oynatın veya kendi fotoğraflarınızı ekleyin. Örnek akışta seçilen dosyalar tarayıcınızda işlenir.</p>}
             <div className="ms-actions">
                 <Link href="/iletisim?urun=Foto%C4%9Fraf%20Mozaik%20Duvar%C4%B1" className="ms-pill ms-pill--acc">Etkinliğiniz için bilgi alın ↗</Link>
                 <Link href="/hizmetler/fuar-aktivasyonlari" className="ms-pill ms-pill--line">Fuar aktivasyonlarına göz atın ↗</Link>
