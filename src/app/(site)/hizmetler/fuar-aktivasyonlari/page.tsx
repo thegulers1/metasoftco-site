@@ -1,3 +1,4 @@
+import { fairLeadGuideHref } from "@/lib/fair-lead-guide";
 import Link from "next/link";
 import { Metadata } from "next";
 import { landingServiceSchema } from "@/lib/service-schema";
@@ -46,6 +47,7 @@ function FairActivationOptions() {
             </div>
             <Link href="/blog/fuar-standi-aktivite-rehberi" className="ms-pill ms-pill--line">Fuar standı aktivite rehberini okuyun ↗</Link>
             <Link href="/hizmetler/fotograf-mozaik-duvari" className="ms-pill ms-pill--line">Canlı fotoğraf mozaik duvarını deneyin ↗</Link>
+            <Link href={fairLeadGuideHref} className="ms-pill ms-pill--line self-start">Fuarda lead toplama rehberini okuyun ↗</Link>
             <div className="ms-cards">
                 {activationPaths.map((option) => (
                     <article className="ms-card" key={option.title}>

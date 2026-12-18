@@ -1,3 +1,4 @@
+import { fairLeadGuide } from "@/lib/fair-lead-guide";
 import { photoboothComparison } from "@/lib/photobooth-comparison";
 import { Metadata } from "next";
 import { unstable_cache } from "next/cache";
@@ -52,5 +53,5 @@ const getBlogPosts = unstable_cache(
 export default async function BlogPage() {
     const posts = await getBlogPosts();
 
-    return <InsightsIndexPrototype posts={[photoboothComparison, ...posts.filter((post) => post.slug !== photoboothComparison.slug)]} locale="tr" />;
+    return <InsightsIndexPrototype posts={[fairLeadGuide, photoboothComparison, ...posts.filter((post) => post.slug !== fairLeadGuide.slug && post.slug !== photoboothComparison.slug)]} locale="tr" />;
 }
