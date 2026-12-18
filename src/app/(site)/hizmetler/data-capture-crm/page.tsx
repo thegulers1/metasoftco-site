@@ -1,3 +1,4 @@
+import { fairLeadGuideHref } from "@/lib/fair-lead-guide";
 import { shortServiceTitle } from "@/lib/service-listing";
 import fs from "node:fs";
 import path from "node:path";
@@ -171,6 +172,7 @@ export default async function DataCaptureHubPage() {
                     ))}
                 </div>
                 <div className="ms-actions">
+                    <Link href={fairLeadGuideHref} className="ms-pill ms-pill--line">Fuarda lead toplama rehberini okuyun ↗</Link>
                     <Link href={EVENT_SOFTWARE_HUB_PATH} className="ms-pill ms-pill--line">MİKRO SİTE, QR DAVETİYE VE CHECK-IN İLE UÇTAN UCA KURGU →</Link>
                 </div>
             </section>

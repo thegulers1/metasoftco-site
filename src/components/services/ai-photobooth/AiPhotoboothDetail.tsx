@@ -2,7 +2,7 @@ import TrackedContactLink from "../template/TrackedContactLink";
 import Image from "next/image";
 import Link from "next/link";
 import type { Service, ServiceCategory } from "@prisma/client";
-import ProductGallery from "./ProductGallery";
+import ServiceGallery from "../template/ServiceGallery";
 import QuoteForm from "./QuoteForm";
 import AlternateUrls from "./AlternateUrls";
 import {
@@ -164,7 +164,7 @@ export default function AiPhotoboothDetail({
             </p>
           </div>
           <div className={styles.productMedia}>
-            <ProductGallery images={photos} video={service.video} />
+            <ServiceGallery images={photos} video={service.video} title="AI Photobooth" locale="tr" caption="Gerçek etkinlik ve uygulama görselleri · MetasoftCo" />
           </div>
           <aside
             id="teklif"

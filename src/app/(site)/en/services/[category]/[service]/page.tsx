@@ -1,3 +1,4 @@
+import { CASTROL_AI_PHOTO_VIDEO, isAiPhotoboothPage } from "@/lib/ai-photobooth";
 import { isMomentoBallPage } from "@/lib/momento-ball";
 import { serviceReferences } from "@/lib/service-template/references";
 import { Metadata } from "next";
@@ -88,6 +89,9 @@ export default async function EnglishServiceDetailPage({ params }: PageProps) {
         redirect(`/hizmetler/${categoryData.slug}/${service.slug}`);
     }
 
+    const castrolVideo = isAiPhotoboothPage(categoryData!.slug, service.slug) ? CASTROL_AI_PHOTO_VIDEO : null;
+    const galleryService = castrolVideo ? { ...service, video: castrolVideo.url } : service;
+
     // Galeri parse et (eski string[] formatını ve yeni {url,alt}[] formatını destekle)
     const gallery: { url: string; alt: string }[] = service.gallery
         ? (JSON.parse(service.gallery) as (string | { url: string; alt?: string })[]).map(
@@ -143,7 +147,7 @@ export default async function EnglishServiceDetailPage({ params }: PageProps) {
         { name: service.title_en!, url: `${siteConfig.url}/en/services/${category}/${serviceSlug}` },
     ]);
 
-    const youtubeIdMatch = service.video?.match(
+    const youtubeIdMatch = galleryService.video?.match(
         /youtube\.com\/(?:watch\?v=|shorts\/|embed\/)([^?&/]+)|youtu\.be\/([^?&/]+)/
     );
     const youtubeId = youtubeIdMatch ? (youtubeIdMatch[1] || youtubeIdMatch[2]) : null;
@@ -155,7 +159,7 @@ export default async function EnglishServiceDetailPage({ params }: PageProps) {
         "thumbnailUrl": `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`,
         "embedUrl": `https://www.youtube.com/embed/${youtubeId}`,
         "contentUrl": `https://www.youtube.com/watch?v=${youtubeId}`,
-        "uploadDate": service.createdAt.toISOString().split("T")[0],
+        "uploadDate": castrolVideo?.uploadDate ?? service.createdAt.toISOString().split("T")[0],
     } : null;
 
     return (
@@ -179,7 +183,7 @@ export default async function EnglishServiceDetailPage({ params }: PageProps) {
             <AdminEditUrlSetter url={`/editpanel/services/${service.id}/edit`} />
             <ServiceDetailClient
                 references={await serviceReferences(service.id, "en", service.slug)}
-                service={service}
+                service={galleryService}
                 categoryData={categoryData!}
                 relatedServices={relatedServices}
                 gallery={gallery}

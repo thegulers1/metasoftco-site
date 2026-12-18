@@ -273,7 +273,7 @@ export function MsBehaviour() {
 
     return (
         <>
-            {/* Slow ambient light and grain behind every page, so content doesn't sit on flat black. */}
+            {/* Soft ambient light behind every page; static on touch devices and under reduced motion. */}
             <div className="ms-ambient" aria-hidden="true">
                 <span />
                 <span />

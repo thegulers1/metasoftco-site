@@ -1,3 +1,4 @@
+import { vatBenefit } from "./vat-benefit";
 import { CITY_CLIENTS } from "@/lib/rental-ops";
 import type { Phase2Locale } from "./phase2";
 
@@ -37,6 +38,7 @@ const tr: AboutDetail = {
     ],
     originTitle: "Etkinlik deneyimlerini kendi yazılımımızla geliştiriyoruz",
     origin: [
+        vatBenefit.tr.description,
         "MetasoftCo 2020'de bir yazılım şirketi olarak kuruldu; etkinlik teknolojilerine bu birikimle geçtik. Bu yüzden sahada çalışan deneyimlerin yazılımını hazır paketlerden değil, kendi ekibimizle geliştiriyoruz: kiosk ekran akışları, yapay zeka görüntü işleme hatları, QR ile paylaşım, skor tabloları ve Data-Capture paneli.",
         "Yazılımın bizde olması iki şey sağlıyor. Birincisi, bir deneyimi markanın kampanyasına göre gerçekten uyarlayabiliyoruz; yalnızca logo değiştirmekle kalmıyor, akışı, görsel dünyayı ve çıktıyı baştan kurguluyoruz. İkincisi, etkinlik günü bir sorun çıktığında bekleyeceğimiz bir üçüncü taraf yok; müdahaleyi sistemi yazan ekip yapıyor.",
         "Ar-Ge çalışmalarımızı da İstanbul Teknokent'teki ofisimizde yürütüyoruz. Yeni bir deneyim önce burada test edilir, sonra sahaya çıkar.",
@@ -72,6 +74,7 @@ const tr: AboutDetail = {
     faqTitle: "MetasoftCo hakkında sorular",
     faqAside: "Aradığınız bilgi burada yoksa bize yazın; aynı gün dönüş yapalım.",
     faq: [
+        { q: vatBenefit.tr.faq, a: `${vatBenefit.tr.description} ${vatBenefit.tr.note}` },
         {
             q: "MetasoftCo ne iş yapar?",
             a: "MetasoftCo; etkinlik, lansman ve fuarlar için yapay zeka fotoğraf aktivasyonları, photobooth sistemleri, interaktif oyunlar ve VR/AR deneyimleri geliştirip anahtar teslim kiralayan bir etkinlik teknolojisi şirketidir.",
@@ -103,6 +106,7 @@ const en: AboutDetail = {
     ],
     originTitle: "Our own software powers the event experience",
     origin: [
+        vatBenefit.en.description,
         "MetasoftCo was founded in 2020 as a software company and moved into event technology with that background. That is why the software behind our experiences is written by our own team rather than bought off the shelf: kiosk screen flows, AI image pipelines, QR sharing, leaderboards and the Data-Capture dashboard.",
         "Owning the software does two things. We can genuinely adapt an experience to a brand's campaign, rebuilding the flow, the visual world and the output rather than only swapping a logo. And when something goes wrong on the day, there is no third party to wait for; the people who wrote the system fix it.",
         "Our R&D work also happens at our İstanbul Teknokent office. A new experience is tested there before it goes on site.",
@@ -136,6 +140,7 @@ const en: AboutDetail = {
     faqTitle: "Questions about MetasoftCo",
     faqAside: "If you cannot find what you need here, write to us and we will reply the same day.",
     faq: [
+        { q: vatBenefit.en.faq, a: `${vatBenefit.en.description} ${vatBenefit.en.note}` },
         {
             q: "What does MetasoftCo do?",
             a: "MetasoftCo is an event technology company that builds AI photo activations, photo booth systems, interactive games and VR/AR experiences for events, launches and trade shows, and rents them turnkey.",

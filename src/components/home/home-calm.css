@@ -760,7 +760,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.hc-hero__light span,
+	.hc-hero__light span:nth-child(n),
 	.hc-logos__track,
 	.hc-marquee__track,
 	.hc-hero__down {
@@ -770,4 +770,9 @@
 	.hc-item__media img {
 		transition: none;
 	}
+}
+
+/* Keep the shared lighting and hero calm on touch screens. */
+@media (max-width: 767px), (pointer: coarse) {
+	.hc-hero__light span:nth-child(n) { animation: none; will-change: auto; }
 }

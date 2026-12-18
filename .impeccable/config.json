@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/app/(site)/hizmetler/_new-year-product/new-year-product.module.css"
+        ],
+        "createdAt": "2026-11-19T13:28:20.142Z",
+        "reason": "Claude: L52 .globeBase is the illustrated snow-globe stand; its top/bottom rims draw the object, not a card accent"
+      }
+    ]
+  }
+}

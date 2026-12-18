@@ -176,7 +176,7 @@ export function MsCatalog({
     );
 }
 
-function youTubeId(url: string): string | null {
+export function youTubeId(url: string): string | null {
     const patterns = [
         /youtube\.com\/watch\?v=([^&]+)/,
         /youtube\.com\/shorts\/([^?&/]+)/,
@@ -200,7 +200,7 @@ export function isWideVideo(src: string) {
  * `fill` makes the player cover a positioned parent (the hero's media frame)
  * and loads the poster as the page's main image instead of lazily.
  */
-export function MsVideo({ src, title, poster, fill }: { src: string; title: string; poster?: string | null; fill?: boolean }) {
+export function MsVideo({ src, title, poster, fill, privacyEnhanced }: { src: string; title: string; poster?: string | null; fill?: boolean; privacyEnhanced?: boolean }) {
     const ref = useRef<HTMLVideoElement>(null);
     const id = youTubeId(src);
     // YouTube's player weighs ~500 KB; it loads only after the visitor presses play.
@@ -230,7 +230,7 @@ export function MsVideo({ src, title, poster, fill }: { src: string; title: stri
             <div className={`ms-video${portrait ? " ms-video--portrait" : ""}${fill ? " ms-video--fill" : ""}`}>
                 {playing ? (
                     <iframe
-                        src={`https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&autoplay=1`}
+                        src={`https://${privacyEnhanced ? "www.youtube-nocookie.com" : "www.youtube.com"}/embed/${id}?rel=0&modestbranding=1&autoplay=1`}
                         title={title}
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen

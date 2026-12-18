@@ -1,3 +1,4 @@
+import VatBenefit from "@/components/site/VatBenefit";
 import GoogleTagManager from "@/components/site/GoogleTagManager";
 import { AdminBarProvider } from "@/components/site/AdminBar";
 import AttributionCapture from "@/components/site/AttributionCapture";
@@ -21,6 +22,7 @@ export default function SiteLayout({
             <div className={`ms ${homeFontClassName}`}>
                 <MsNav />
                 <main id="main-content">{children}</main>
+                <VatBenefit />
                 <MsClosing />
                 <MsBehaviour />
             </div>

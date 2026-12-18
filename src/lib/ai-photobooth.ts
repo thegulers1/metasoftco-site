@@ -4,6 +4,10 @@ import { mergeRentalFaq, toRentalOutput } from "@/lib/rental-ops";
 
 export const AI_PHOTOBOOTH_CATEGORY = "yapay-zeka-etkinlik-cozumleri";
 export const AI_PHOTOBOOTH_SLUG = "ai-photobooth-kirala";
+export const CASTROL_AI_PHOTO_VIDEO = {
+  url: "https://www.youtube.com/shorts/sBlC-tf7cKo",
+  uploadDate: "2026-12-08T04:26:26-08:00",
+} as const;
 
 // Deliberately curated: AI Try-On / fashion projects are not AI Photo evidence.
 export const AI_PHOTOBOOTH_CASES = [

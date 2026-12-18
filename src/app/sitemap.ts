@@ -1,3 +1,7 @@
+import { photoMosaicGuideHref } from "@/lib/photo-mosaic-guide";
+import { eventwink } from "@/lib/eventwink";
+import { fairLeadGuideHref } from "@/lib/fair-lead-guide";
+import { photoboothComparison } from "@/lib/photobooth-comparison";
 import { MetadataRoute } from "next";
 import { prisma } from "@/lib/db";
 import { siteConfig } from "@/lib/site";
@@ -36,7 +40,7 @@ const codePageUpdated = {
     legal: "2026-10-16",
     industry: "2026-11-18",
     corporate: "2026-11-23",
-    fairs: "2026-11-23",
+    fairs: "2026-12-16",
     ramadan: "2026-11-10",
     newYear: "2026-11-02",
     /** /hizmetler/yilbasi-<urun>-kiralama pages (src/lib/new-year-products.ts). */
@@ -110,7 +114,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         entry("/en/industry-event-solutions", industryList, 0.5),
         entry("/sektorel-cozumler", sectorList, 0.4), entry("/en/sector-solutions", sectorList, 0.4),
         entry("/hizmetler/kurumsal-etkinlik-teknolojisi", day(codePageUpdated.corporate), 0.7),
+        entry(eventwink.path, day("2026-12-18"), 0.7),
+        entry("/hizmetler/fotograf-mozaik-duvari", day("2026-12-16"), 0.6),
         entry("/hizmetler/fuar-aktivasyonlari", day(codePageUpdated.fairs), 0.6),
+        entry(fairLeadGuideHref, day("2026-12-18"), 0.6),
+        entry(photoMosaicGuideHref, day("2026-12-18"), 0.6),
+        entry(`/blog/${photoboothComparison.slug}`, day("2026-12-16"), 0.6),
+        entry("/blog/fuar-standi-aktivite-rehberi", day(codePageUpdated.fairs), 0.6),
         entry("/hizmetler/petshop-veteriner-etkinlikleri", day("2026-11-19"), 0.7),
         entry("/hizmetler/sevgililer-gunu-etkinlikleri", day("2026-11-23"), 0.7),
         entry("/hizmetler/ramazan-etkinlikleri", day(codePageUpdated.ramadan), 0.7),

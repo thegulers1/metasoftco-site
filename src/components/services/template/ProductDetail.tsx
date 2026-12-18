@@ -2,7 +2,7 @@ import TrackedContactLink from "./TrackedContactLink";
 import Image from "next/image";
 import Link from "next/link";
 import type { Service, ServiceCategory } from "@prisma/client";
-import ProductGallery from "./ProductGallery";
+import ServiceGallery from "./ServiceGallery";
 import ProductQuoteForm from "./ProductQuoteForm";
 import AlternateUrls from "../ai-photobooth/AlternateUrls";
 import { faqPlainText } from "@/lib/faq-text";
@@ -42,7 +42,7 @@ export default function ProductDetail({ profile, service, category, projects, re
     const image = bySlug.get(frame.projectSlug)?.gallery[frame.galleryIndex];
     return image ? [{ url: image.url, alt: `${profile.productName} ile üretilmiş gerçek proje görseli` }] : [];
   });
-  const video = (profile.product.videoProjectSlug && bySlug.get(profile.product.videoProjectSlug)?.video) || null;
+  const video = service.video || (profile.product.videoProjectSlug && bySlug.get(profile.product.videoProjectSlug)?.video) || null;
   const cases = profile.cases.items.flatMap((item) => {
     const project = bySlug.get(item.projectSlug);
     const image = project?.gallery[item.cardGalleryIndex] ?? project?.cover;
@@ -88,7 +88,7 @@ export default function ProductDetail({ profile, service, category, projects, re
             </dl>
           </div>
           <div className={styles.productMedia}>
-            <ProductGallery images={photos} video={video} name={profile.productName} portrait={profile.product.portraitGallery} />
+            <ServiceGallery images={photos} video={video} title={profile.productName} locale="tr" portrait={profile.product.portraitGallery} caption="Gerçek etkinlik ve uygulama görselleri · MetasoftCo" />
           </div>
           <aside id="teklif" className={styles.quoteCard} aria-labelledby="quote-title">
             <span className={styles.eyebrow}>{profile.quoteCard.eyebrow}</span>

@@ -1,3 +1,4 @@
+import { photoboothComparison } from "@/lib/photobooth-comparison";
 import { isMomentoBallPage } from "@/lib/momento-ball";
 import { serviceReferences } from "@/lib/service-template/references";
 import { Metadata } from "next";
@@ -10,7 +11,7 @@ import { cloudinaryOgImage } from "@/lib/cloudinary";
 import { cache } from "react";
 import ServiceDetailClient from "./ServiceDetailClient";
 import AiPhotoboothDetail from "@/components/services/ai-photobooth/AiPhotoboothDetail";
-import { AI_PHOTOBOOTH_CASES, aiPhotoboothFaq, isAiPhotoboothPage } from "@/lib/ai-photobooth";
+import { CASTROL_AI_PHOTO_VIDEO, AI_PHOTOBOOTH_CASES, aiPhotoboothFaq, isAiPhotoboothPage } from "@/lib/ai-photobooth";
 import ProductDetail from "@/components/services/template/ProductDetail";
 import { FASHION_MIRROR_PROFILE, isFashionMirrorPage } from "@/lib/service-template/fashion-mirror";
 import { AI_GREENBOX_PROFILE, isAiGreenboxPage } from "@/lib/service-template/ai-greenbox";
@@ -148,6 +149,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     // Only this TR rental route gets the editorial layout; EN and all other
     // services/products continue using ServiceDetailClient unchanged.
     const isAiPhoto = isAiPhotoboothPage(category, serviceSlug);
+    const castrolVideo = isAiPhoto ? CASTROL_AI_PHOTO_VIDEO : null;
+    const galleryService = castrolVideo ? { ...service, video: castrolVideo.url } : service;
     const aiFaqs = isAiPhoto ? aiPhotoboothFaq(service) : [];
     const caseProjects = isAiPhoto ? await prisma.project.findMany({
         where: { published: true, slug: { in: AI_PHOTOBOOTH_CASES.map((item) => item.slug) } },
@@ -203,7 +206,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     })();
 
     // VideoObject schema — YouTube URL varsa ekle
-    const youtubeIdMatch = service.video?.match(
+    const youtubeIdMatch = galleryService.video?.match(
         /youtube\.com\/(?:watch\?v=|shorts\/|embed\/)([^?&/]+)|youtu\.be\/([^?&/]+)/
     );
     const youtubeId = youtubeIdMatch ? (youtubeIdMatch[1] || youtubeIdMatch[2]) : null;
@@ -215,7 +218,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         "thumbnailUrl": `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`,
         "embedUrl": `https://www.youtube.com/embed/${youtubeId}`,
         "contentUrl": `https://www.youtube.com/watch?v=${youtubeId}`,
-        "uploadDate": service.createdAt.toISOString().split("T")[0],
+        "uploadDate": castrolVideo?.uploadDate ?? service.createdAt.toISOString().split("T")[0],
     } : null;
 
     return (
@@ -239,7 +242,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <AdminEditUrlSetter url={`/editpanel/services/${service.id}/edit`} />
             {fashion ? <ProductDetail
                 profile={templateProfile!}
-                service={service}
+                service={galleryService}
                 category={categoryData}
                 projects={fashion.projects}
                 related={relatedServices}
@@ -251,7 +254,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                         : "/en/services",
                 }}
             /> : isAiPhoto ? <AiPhotoboothDetail
-                service={service}
+                service={galleryService}
                 categoryData={categoryData}
                 relatedServices={relatedServices}
                 gallery={gallery}
@@ -262,7 +265,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 newYearPage={newYearPageForService(service.slug)}
             /> : <ServiceDetailClient
                 references={await serviceReferences(service.id, "tr", service.slug)}
-                service={service}
+                service={galleryService}
                 categoryData={categoryData}
                 relatedServices={relatedServices}
                 gallery={gallery}
@@ -271,6 +274,11 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 saleHref={saleCounterpart ? `/urunler/${saleCounterpart.slug}` : undefined}
                 newYearPage={newYearPageForService(service.slug)}
             />}
+            {(isAiPhoto || serviceSlug === "photobooth-kirala") && (
+                <div className="ms-section">
+                    <Link href={`/blog/${photoboothComparison.slug}`} className="ms-pill ms-pill--line self-start">{photoboothComparison.title} ↗</Link>
+                </div>
+            )}
             {serviceSlug === "photobooth-kirala" && <section className="ms-section" aria-label="Photobooth kiralama teklifi"><h2 className="ms-h2">Etkinliğinize özel photobooth teklifi</h2><p className="ms-lede">Ekipman, çalışma süresi, baskı ve kurulum kapsamını birlikte belirleyelim.</p><Link href="/hizmetler/photobooth-kiralama-fiyatlari" className="ms-pill ms-pill--line">KİRALAMA FİYATINI BELİRLEYENLER ↗</Link></section>}
         </>
     );

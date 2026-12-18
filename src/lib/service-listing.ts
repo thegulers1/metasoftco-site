@@ -2,6 +2,13 @@ import { isVideoUrl } from "@/lib/cloudinary";
 import { displayTitle } from "@/lib/title-case";
 import { capabilityListingImageOverrides } from "@/lib/phase2-content";
 
+const serviceCardImages: Readonly<Record<string, string>> = {
+    "yapay-zeka-rozet-atolyesi-ai-sketch-to-badge": "/images/services/ai-rozet-atolyesi-kapak.webp",
+    "ai-avatar-ve-karakter-olusturma-studyosu-kiralama": "/images/services/ai-avatar-studyosu-v2.webp",
+    "ai-photobooth-kirala": "/images/services/ai-photo-kiralama-v2.webp",
+    "ai-greenbox-kiralama": "/images/services/ai-greenbox-v2.webp",
+};
+
 /**
  * The image a service shows on listing pages. Services without a cover image
  * used to be dropped from /hizmetler and /urunler, so those pages counted fewer
@@ -9,8 +16,8 @@ import { capabilityListingImageOverrides } from "@/lib/phase2-content";
  * listed now: cover image first, then the first photo in its gallery, and an
  * empty tile only when neither exists.
  */
-export function serviceListingImage(service: { id: string; image: string | null; gallery?: unknown }): string | null {
-    const override = capabilityListingImageOverrides[service.id];
+export function serviceListingImage(service: { id: string; slug?: string; image: string | null; gallery?: unknown }): string | null {
+    const override = (service.slug ? serviceCardImages[service.slug] : undefined) ?? capabilityListingImageOverrides[service.id];
     if (override) return override;
     if (service.image && !isVideoUrl(service.image)) return service.image;
     return galleryStill(service.gallery);

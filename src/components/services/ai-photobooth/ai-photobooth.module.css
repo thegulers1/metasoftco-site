@@ -3,7 +3,7 @@
   --muted: #aaa89f;
   --line: #292b26;
   --accent: #f2ff00;
-  background: var(--ms-bg, #050505);
+  background: transparent;
   color: var(--ink);
   font-family: var(--mh-sans), sans-serif;
   min-height: 100vh;

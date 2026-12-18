@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canlı Fotoğraf Mozaiği | MetasoftCo Pilot</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0;padding:clamp(20px,5vw,72px);background:radial-gradient(ellipse at top left,#1c2645,#090a0e 55%);color:#f6f5ef;font:16px/1.5 system-ui;min-height:100vh}main{max-width:1040px;margin:auto}h1{font-size:clamp(34px,6vw,72px);line-height:1;margin:.25em 0}.brand{color:#ecff41;font-weight:700}p{max-width:65ch}canvas{width:100%;height:auto;display:block;border:1px solid #353846;border-radius:16px;background:#11141c}.controls{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}button,label{border:1px solid #666b7c;color:inherit;background:#171a24;padding:10px 16px;border-radius:24px;font:inherit;cursor:pointer}button:first-child{background:#ecff41;color:#10110a;border-color:transparent}button:focus-visible,label:focus-within{outline:2px solid #ecff41;outline-offset:3px}.upload{position:relative;display:inline-flex;align-items:center;gap:8px}.upload:hover,button:hover{border-color:#ecff41}.upload input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.upload svg{width:18px;height:18px;flex:none}
+ .embedded body{padding:16px;background:#10131b;min-height:0}.embedded main{max-width:none}.embedded .standalone{display:none}.embedded .controls{margin:0 0 12px}.embedded #status{margin:8px 0 0}
+</style>
+<script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('embedded');</script>
+<body>
+<main>
+<div class="standalone"><a href="/hizmetler/fotograf-mozaik-duvari" style="color:inherit">← Mozaik Duvarı sayfasına dön</a><p class="brand">METASOFTCO · PİLOT</p>
+<h1>Canlı fotoğraf mozaiği</h1>
+<p>Katılımcı kareleri birer parça olarak ekrana düşer ve etkinlik ilerledikçe ortak görsel belirir. MetasoftCo proje fotoğraflarıyla hazırlanan örnek akışı oynatabilir veya kendi fotoğraflarınızı seçebilirsiniz. Seçilen dosyalar tarayıcıda işlenir.</p>
+</div>
+<div class="controls"><button id="play">Örnek akışı oynat</button><label class="upload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Fotoğraf ekle</span><input id="photos" type="file" accept="image/*" multiple></label><button id="reset">Sıfırla</button></div>
+<canvas id="wall" width="1440" height="640" aria-label="MetasoftCo proje fotoğraflarından oluşan mozaik">Canlı mozaik önizlemesi</canvas>
+<p id="status" aria-live="polite"></p>
+</main>
+<script>
+const wall=document.querySelector('#wall'), ctx=wall.getContext('2d'), status=document.querySelector('#status'), photos=document.querySelector('#photos');
+const session=new URLSearchParams(location.search).get('session');
+const live=/^[0-9a-f-]{36}$/.test(session??'');
+const cols=live?20:36, rows=live?5:16, size=live?72:40, total=cols*rows;
+if(live)wall.height=rows*size;
+const sampleUrls = [
+  "/images/projeler/dynavit-kanyon/dynavit-baski-elde-2.webp",
+  "/images/projeler/dynavit-kanyon/dynavit-kiosk-kanyon.webp",
+  "/images/projeler/dynavit-kanyon/dynavit-baski-elde.webp",
+  "/images/projeler/dynavit-kanyon/dynavit-voleybol-ai-gorsel.webp",
+  "/images/yilbasi/v/robophoto-480.webp",
+  "/images/yilbasi/v/360-video-480.webp",
+  "/images/yilbasi/v/ai-photo-kiosk-480.webp",
+  "/images/yilbasi/v/ai-portre-480.webp",
+  "/images/yilbasi/v/holiday-gift-wheel-480.webp",
+  "/images/yilbasi/v/holiday-mirror-booth-480.webp",
+  "/images/yilbasi/v/holiday-photobooth-480.webp",
+  "/images/yilbasi/v/kiosk-event-hero-480.webp",
+  "/images/yilbasi/v/kiosk-experience-480.webp",
+  "/images/yilbasi/v/momento-ball-480.webp",
+  "/images/yilbasi/v/photobooth-480.webp",
+  "/images/yilbasi/v/retro-01-480.webp",
+  "/images/yilbasi/v/retro-02-480.webp",
+  "/images/yilbasi/v/retro-03-480.webp",
+  "/images/yilbasi/v/retro-04-480.webp",
+  "/images/yilbasi/v/winter-01-480.webp",
+  "/images/yilbasi/v/winter-02-480.webp",
+  "/images/yilbasi/v/winter-03-480.webp"
+];
+const mask=document.createElement('canvas');
+mask.width=wall.width; mask.height=wall.height;
+const art=mask.getContext('2d');
+art.fillStyle='rgba(231, 255, 92, .64)';
+art.font='900 205px system-ui, sans-serif';
+art.textAlign='center'; art.textBaseline='middle';
+art.fillText('METASOFTCO',wall.width/2,wall.height*.515,wall.width*.92);
+let timer, tiles=[], media=[], order=[], generation=0, samplePromise;
+function loadSamples(){
+  samplePromise ??= Promise.all(sampleUrls.map(async(url)=>{
+    const image=new Image();
+    image.src=url;
+    try{await image.decode();return image;}catch{return null;}
+  })).then(images=>images.filter(Boolean));
+  return samplePromise;
+}
+function arrangeSamples(samples){
+  const layout=[];
+  const usage=new Map(samples.map(image=>[image,0]));
+  for(let index=0;index<total;index++){
+    const row=Math.floor(index/cols), col=index%cols;
+    const nearby=new Set();
+    for(let dy=-2;dy<=0;dy++){
+      for(let dx=-2;dx<=2;dx++){
+        if((dy===0&&dx>=0)||row+dy<0||col+dx<0||col+dx>=cols)continue;
+        nearby.add(layout[(row+dy)*cols+col+dx]);
+      }
+    }
+    const available=samples.filter(image=>!nearby.has(image));
+    const candidates=available.length?available:samples;
+    const leastUsed=Math.min(...candidates.map(image=>usage.get(image)));
+    const choices=candidates.filter(image=>usage.get(image)<=leastUsed+1);
+    const image=choices[Math.floor(Math.random()*choices.length)];
+    layout.push(image);
+    usage.set(image,usage.get(image)+1);
+  }
+  return layout;
+}
+function draw(){
+  ctx.fillStyle='#11141c'; ctx.fillRect(0,0,wall.width,wall.height);
+  const showWordmark=!live||tiles.filter(Boolean).length===total;
+  for(let i=0;i<total;i++){
+    const x=i%cols*size,y=Math.floor(i/cols)*size, tile=tiles[i];
+    const edge=size-1;
+    if(!tile){
+      ctx.fillStyle='#1b202c';
+      ctx.fillRect(x+1,y+1,edge,edge);
+      continue;
+    }
+    const crop=Math.min(tile.width,tile.height);
+    ctx.drawImage(tile,(tile.width-crop)/2,(tile.height-crop)/2,crop,crop,x+1,y+1,edge,edge);
+    ctx.fillStyle='rgba(7, 13, 29, .48)';
+    ctx.fillRect(x+1,y+1,edge,edge);
+    if(showWordmark)ctx.drawImage(mask,x+1,y+1,edge,edge,x+1,y+1,edge,edge);
+  }
+}
+function reset(){
+  clearInterval(timer); generation++; for(const image of media) image.close();
+  media=[]; tiles=[]; order=Array.from({length:total},(_,i)=>i);
+  for(let i=total-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  draw(); status.textContent='Mozaik hazır. Fotoğraf eklendikçe dolacak.';
+}
+document.querySelector('#reset').onclick=()=>{photos.value='';reset();};
+document.querySelector('#play').onclick=async()=>{
+  reset();
+  const current=generation;
+  status.textContent='Proje fotoğrafları yükleniyor…';
+  const samples=await loadSamples();
+  if(current!==generation)return;
+  if(!samples.length){
+    status.textContent='Proje fotoğrafları yüklenemedi. Tekrar deneyin.';
+    samplePromise=undefined;
+    return;
+  }
+  const layout=arrangeSamples(samples);
+  const batch=matchMedia('(prefers-reduced-motion: reduce)').matches?total:12;
+  function step(){
+    for(let i=0;i<batch&&order.length;i++){
+      const index=order.pop();
+      tiles[index]=layout[index];
+    }
+    draw();
+    status.textContent=order.length?`${total-order.length} / ${total} fotoğraf karesi yerleşti.`:'METASOFTCO mozaiği tamamlandı.';
+    if(!order.length)clearInterval(timer);
+  }
+  step();
+  if(order.length)timer=setInterval(step,135);
+};
+photos.onchange=async()=>{
+  const files=Array.from(photos.files); photos.value='';
+  clearInterval(timer);
+  if(!order.length)reset();
+  const current=++generation;
+  let added=0;
+  for(const file of files){
+    if(current!==generation||!order.length)break;
+    try{
+      const image=await createImageBitmap(file,{resizeWidth:120,resizeHeight:120,resizeQuality:'medium'});
+      if(current!==generation){image.close();break;}
+      media.push(image);tiles[order.pop()]=image;added++;
+    }catch{}
+  }
+  if(current!==generation)return;
+  draw();status.textContent=added?added+' fotoğraf eklendi. '+(total-order.length)+' / '+total+' kare dolu.':'Okunabilir bir fotoğraf eklenemedi.';
+};
+reset();
+if(live){
+  document.querySelector('.controls').hidden=true;
+  document.querySelector('.controls').style.display='none';
+  const api='/api/mozaik/'+session;
+  const qr=new Image(108,108);qr.src=api+'/qr';qr.alt='Fotoğraf göndermek için QR kod';
+  qr.style.cssText='display:block;margin:12px 0;border-radius:6px';
+  wall.before(qr);
+  const loaded=new Map();
+  async function updateWall(){
+    try{
+      const response=await fetch(api+'/wall');
+      if(response.status===404){qr.hidden=true;tiles=[];loaded.clear();draw();status.textContent='Oturum kapalı veya süresi doldu.';return;}
+      if(!response.ok)throw Error();
+      const approved=await response.json();
+      const entries=await Promise.all(approved.map(async({photo,slot})=>{
+        if(!loaded.has(photo)){
+          const image=new Image();image.src=api+'/photo/'+photo;
+          try{await image.decode();loaded.set(photo,image);}catch{return null;}
+        }
+        return [slot,loaded.get(photo)];
+      }));
+      tiles=[];
+      for(const entry of entries)if(entry)tiles[entry[0]]=entry[1];
+      draw();
+      const count=tiles.filter(Boolean).length;
+      status.textContent=count===total?'METASOFTCO mozaiği tamamlandı.':count+' / '+total+' kare dolu.';
+    }catch{status.textContent='Bağlantı bekleniyor…';}
+    setTimeout(updateWall,1500);
+  }
+  updateWall();
+}
+</script>
+</html>

@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { shortServiceTitle } from "@/lib/service-listing";
+import { serviceListingImage, shortServiceTitle } from "@/lib/service-listing";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { siteConfig, generateBreadcrumbSchema, generateFAQSchema } from "@/lib/site";
@@ -100,7 +100,7 @@ export default async function EnCategoryHubPage({ params }: PageProps) {
                 services={category.services.map((service) => ({
                     id: service.id,
                     title: shortServiceTitle(service.title_en || service.title, service.homeTitle_en),
-                    image: service.image,
+                    image: serviceListingImage(service),
                     href: isEnglishServicePublishable(service, category)
                         ? service.type === "SALE"
                             ? `/en/products/${service.slug_en}`

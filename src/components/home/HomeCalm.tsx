@@ -1,3 +1,4 @@
+import VatBenefit from "@/components/site/VatBenefit";
 import Link from "next/link";
 import type { Phase2Locale } from "@/lib/phase2";
 import { homeCopy, type HomeServiceKey } from "@/lib/home-content";
@@ -163,6 +164,7 @@ export default function HomeCalm({
                         <Link href={copy.routes.products} className="hc-btn hc-btn--dark">{t.secondary}</Link>
                     </div>
                     <p className="hc-hero__trust">{t.trust}</p>
+                    <VatBenefit compact locale={locale} />
                 </div>
                 <span className="hc-hero__down" aria-hidden="true">↓</span>
             </section>

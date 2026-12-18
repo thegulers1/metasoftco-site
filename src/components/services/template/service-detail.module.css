@@ -44,6 +44,14 @@
 .media img {
   object-fit: contain !important;
 }
+/* Keep Shorts in a readable portrait area without stretching their frame. */
+.media.portraitVideo {
+  background: #111;
+}
+.media.portraitVideo :global(.ms-video__poster img) {
+  object-position: center;
+}
+
 /* Keep uploaded portrait demos intact, including their drawing controls. */
 .media:has(video[data-orientation="portrait"]) {
   aspect-ratio: 9 / 16;
