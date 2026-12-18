@@ -1,3 +1,4 @@
+import { eventwink } from "@/lib/eventwink";
 import { Metadata } from "next";
 import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/db";
@@ -60,5 +61,5 @@ export default async function UrunlerPage() {
             href: `/urunler/${service.slug}`,
         }));
 
-    return <ProductsIndexPrototype products={products} locale="tr" />;
+    return <ProductsIndexPrototype products={[{ id: "eventwink", title: eventwink.title, image: eventwink.image, href: eventwink.path }, ...products]} locale="tr" />;
 }

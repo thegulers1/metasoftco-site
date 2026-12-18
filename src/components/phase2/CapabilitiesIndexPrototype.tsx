@@ -1,3 +1,5 @@
+import ServicesShowcase from "./ServicesShowcase";
+import showcaseStyles from "./services-showcase.module.css";
 import Link from "next/link";
 import type { Phase2Locale } from "@/lib/phase2";
 import { phase2Copy } from "@/lib/phase2-content";
@@ -123,27 +125,23 @@ export default function CapabilitiesIndexPrototype({
                 </div>
             </section>
 
-            {locale === "tr" && <section className="ms-section" aria-labelledby="event-contexts">
-                <h2 id="event-contexts" className="ms-h2">Etkinliğinize göre çözümler</h2>
-                <div className="ms-cards">
-                    <section className="ms-card"><h3 className="ms-card__title">Kurumsal etkinlik teknolojisi</h3><p className="ms-card__body">Lansman, şirket buluşması ve davetler için fotoğraf, oyun ve dijital katılım deneyimleri.</p><Link href="/hizmetler/kurumsal-etkinlik-teknolojisi" className="ms-hero__jump">KURUMSAL ETKİNLİK ÇÖZÜMLERİ ↗</Link></section>
-                    <section className="ms-card"><h3 className="ms-card__title">Fuar ve stant aktivasyonları</h3><p className="ms-card__body">Stant alanına, ziyaretçi akışına ve markanızın hedeflerine göre planlanan interaktif deneyimler.</p><Link href="/hizmetler/fuar-aktivasyonlari" className="ms-hero__jump">FUAR AKTİVASYONLARINI İNCELEYİN ↗</Link></section>
-                </div>
-            </section>}
+            <div className={locale === "tr" ? showcaseStyles.lightStage : undefined}>
+                {locale === "tr" && <ServicesShowcase />}
 
-            {categories && categories.length > 0 && (
-                <section className="ms-section" aria-labelledby="service-categories">
-                    <MsSectionHead id="service-categories" title={l.categoriesTitle} meta={l.categoriesMeta} />
-                    <nav className="ms-category-links" aria-label={l.categoriesTitle}>
-                        {categories.map((category) => (
-                            <Link key={category.slug} href={`${locale === "tr" ? "/hizmetler" : "/en/services"}/${category.slug}`} className="ms-pill ms-pill--line">
-                                {category.name} ↗
-                            </Link>
-                        ))}
-                    </nav>
-                    {locale === "tr" && <Link href="/sunum" className="ms-hero__jump ms-mono">{t.tr.catalog}</Link>}
-                </section>
-            )}
+                {categories && categories.length > 0 && (
+                    <section className="ms-section" aria-labelledby="service-categories">
+                        <MsSectionHead id="service-categories" title={l.categoriesTitle} meta={l.categoriesMeta} />
+                        <nav className="ms-category-links" aria-label={l.categoriesTitle}>
+                            {categories.map((category) => (
+                                <Link key={category.slug} href={`${locale === "tr" ? "/hizmetler" : "/en/services"}/${category.slug}`} className="ms-pill ms-pill--line">
+                                    {category.name} ↗
+                                </Link>
+                            ))}
+                        </nav>
+                        {locale === "tr" && <Link href="/sunum" className="ms-hero__jump ms-mono">{t.tr.catalog}</Link>}
+                    </section>
+                )}
+            </div>
 
             {categories && categories.length > 0 && <MsBand words={categories.map((category) => category.name)} />}
 

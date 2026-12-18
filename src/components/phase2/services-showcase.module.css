@@ -1,0 +1,198 @@
+.section {
+    gap: clamp(20px, 2.5vw, 38px);
+    scroll-margin-top: 82px;
+}
+
+.section > h2 { scroll-margin-top: 100px; }
+
+.grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(18px, 2.5vw, 36px);
+}
+
+.section a.feature, .section a.product {
+    display: block;
+    min-width: 0;
+    border-radius: 16px;
+}
+
+.feature:focus-visible, .product:focus-visible {
+    outline-offset: 6px;
+}
+
+.media {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    aspect-ratio: 1.8;
+    border-radius: 16px;
+    background: #121914;
+}
+
+.media img, .productMedia img {
+    object-fit: cover;
+    transition: transform 550ms cubic-bezier(.2,.7,.2,1);
+}
+
+.feature:first-child .media img { object-position: center 28%; }
+
+.media::after {
+    position: absolute;
+    content: "";
+    inset: auto 0 0;
+    height: 44%;
+    background: linear-gradient(transparent, #080910c4);
+    pointer-events: none;
+}
+
+.caption {
+    position: absolute;
+    z-index: 1;
+    left: 18px;
+    bottom: 13px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.details {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding: 0 2px 18px;
+    border-bottom: 1px solid #ffffff29;
+}
+
+.details h3, .productDetails h3 {
+    margin: 0;
+    font-family: var(--mh-heading), sans-serif;
+    font-size: clamp(23px, 2.7vw, 40px);
+    font-weight: 620;
+    line-height: 1.08;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+}
+
+.details p, .productDetails p {
+    margin: 8px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.details p { color: #cccac3; }
+
+.arrow {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 19px;
+    line-height: 1;
+    transition: color 200ms ease, background-color 200ms ease;
+}
+
+.section a.product {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    overflow: hidden;
+    background: #eeebfa;
+    color: #21173c;
+}
+
+.productDetails {
+    align-content: center;
+    padding: clamp(22px, 4vw, 52px);
+    background: radial-gradient(ellipse at 12% 28%, #faf7ff, #ece7fa 74%);
+}
+
+.logo {
+    display: block;
+    width: clamp(130px, 17vw, 190px);
+    height: auto;
+    margin-bottom: clamp(16px, 2.3vw, 28px);
+}
+
+.productDetails p { color: #4d435f; }
+
+.productLabel {
+    display: inline-flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 17px;
+    color: #3408bd;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.productLabel .arrow { width: 34px; height: 34px; font-size: 16px; }
+
+.productMedia {
+    position: relative;
+    overflow: hidden;
+    min-height: 230px;
+    background: #32264d;
+}
+
+.productMedia img { object-position: center 40%; }
+
+@media (hover: hover) {
+    .feature:hover .media img, .product:hover .productMedia img { transform: scale(1.035); }
+    .feature:hover .arrow { background: var(--ms-acc); color: #10110a; }
+    .product:hover .arrow { background: #3408bd; color: #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .media img, .productMedia img, .arrow { transition: none; }
+    .feature:hover .media img, .product:hover .productMedia img { transform: none; }
+}
+
+@media (max-width: 700px) {
+    .grid, .section a.product { grid-template-columns: minmax(0, 1fr); }
+    .details { margin-top: 12px; }
+    .productMedia { min-height: 0; aspect-ratio: 2.2; }
+    .media { aspect-ratio: 1.65; }
+}
+
+/* Local lighting follows the section instead of repeating across the entire site. */
+.lightStage {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+}
+
+.lightStage::before,
+.lightStage::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+}
+
+.lightStage::before {
+    background:
+        radial-gradient(ellipse 80% 47% at 14% 25%, #30447a55 0%, transparent 73%),
+        radial-gradient(ellipse 94% 54% at 78% 87%, #165d4e6b 0%, transparent 74%);
+}
+
+.lightStage::after {
+    background: radial-gradient(ellipse 65% 35% at 53% 66%, #39655c4f, transparent 74%);
+    opacity: .7;
+}
+
+@media (min-width: 900px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .lightStage::after {
+        animation: showcaseLight 20s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes showcaseLight {
+    from { transform: translate3d(-9%, -5%, 0); opacity: .45; }
+    to { transform: translate3d(11%, 8%, 0); opacity: .92; }
+}
