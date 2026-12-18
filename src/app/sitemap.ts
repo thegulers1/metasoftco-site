@@ -116,6 +116,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         entry("/hizmetler/kurumsal-etkinlik-teknolojisi", day(codePageUpdated.corporate), 0.7),
         entry(eventwink.path, day("2026-12-18"), 0.7),
         entry("/hizmetler/fotograf-mozaik-duvari", day("2026-12-16"), 0.6),
+        entry("/en/services/photo-mosaic-wall", day("2026-12-18"), 0.6),
         entry("/hizmetler/fuar-aktivasyonlari", day(codePageUpdated.fairs), 0.6),
         entry(fairLeadGuideHref, day("2026-12-18"), 0.6),
         entry(photoMosaicGuideHref, day("2026-12-18"), 0.6),

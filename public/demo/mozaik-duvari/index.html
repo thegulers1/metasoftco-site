@@ -22,6 +22,16 @@
 <script>
 const wall=document.querySelector('#wall'), ctx=wall.getContext('2d'), status=document.querySelector('#status'), photos=document.querySelector('#photos');
 const session=new URLSearchParams(location.search).get('session');
+// ?lang=en: English copy for the /en/services/photo-mosaic-wall embed.
+const en=new URLSearchParams(location.search).get('lang')==='en';
+const L=(tr,english)=>en?english:tr;
+if(en){
+  document.documentElement.lang='en';
+  document.querySelector('#play').textContent='Play sample feed';
+  document.querySelector('.upload span').textContent='Add photos';
+  document.querySelector('#reset').textContent='Reset';
+  wall.setAttribute('aria-label','Mosaic built from MetasoftCo project photos');
+}
 const live=/^[0-9a-f-]{36}$/.test(session??'');
 const cols=live?20:36, rows=live?5:16, size=live?72:40, total=cols*rows;
 if(live)wall.height=rows*size;
@@ -109,17 +119,17 @@ function reset(){
   clearInterval(timer); generation++; for(const image of media) image.close();
   media=[]; tiles=[]; order=Array.from({length:total},(_,i)=>i);
   for(let i=total-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
-  draw(); status.textContent='Mozaik hazır. Fotoğraf eklendikçe dolacak.';
+  draw(); status.textContent=L('Mozaik hazır. Fotoğraf eklendikçe dolacak.','Mosaic ready. It fills up as photos are added.');
 }
 document.querySelector('#reset').onclick=()=>{photos.value='';reset();};
 document.querySelector('#play').onclick=async()=>{
   reset();
   const current=generation;
-  status.textContent='Proje fotoğrafları yükleniyor…';
+  status.textContent=L('Proje fotoğrafları yükleniyor…','Loading project photos…');
   const samples=await loadSamples();
   if(current!==generation)return;
   if(!samples.length){
-    status.textContent='Proje fotoğrafları yüklenemedi. Tekrar deneyin.';
+    status.textContent=L('Proje fotoğrafları yüklenemedi. Tekrar deneyin.','Project photos could not be loaded. Please try again.');
     samplePromise=undefined;
     return;
   }
@@ -131,7 +141,7 @@ document.querySelector('#play').onclick=async()=>{
       tiles[index]=layout[index];
     }
     draw();
-    status.textContent=order.length?`${total-order.length} / ${total} fotoğraf karesi yerleşti.`:'METASOFTCO mozaiği tamamlandı.';
+    status.textContent=order.length?L(`${total-order.length} / ${total} fotoğraf karesi yerleşti.`,`${total-order.length} / ${total} photo tiles placed.`):L('METASOFTCO mozaiği tamamlandı.','METASOFTCO mosaic complete.');
     if(!order.length)clearInterval(timer);
   }
   step();
@@ -152,7 +162,7 @@ photos.onchange=async()=>{
     }catch{}
   }
   if(current!==generation)return;
-  draw();status.textContent=added?added+' fotoğraf eklendi. '+(total-order.length)+' / '+total+' kare dolu.':'Okunabilir bir fotoğraf eklenemedi.';
+  draw();status.textContent=added?L(added+' fotoğraf eklendi. '+(total-order.length)+' / '+total+' kare dolu.',added+' photos added. '+(total-order.length)+' / '+total+' tiles filled.'):L('Okunabilir bir fotoğraf eklenemedi.','No readable photo could be added.');
 };
 reset();
 if(live){

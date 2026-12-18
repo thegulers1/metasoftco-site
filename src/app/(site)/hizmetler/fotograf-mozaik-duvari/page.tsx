@@ -11,7 +11,14 @@ const description = "Etkinlik fotoğraflarının birleşip tek bir marka görsel
 export const metadata: Metadata = {
     title,
     description,
-    alternates: { canonical: `${siteConfig.url}/hizmetler/fotograf-mozaik-duvari` },
+    alternates: {
+        canonical: `${siteConfig.url}/hizmetler/fotograf-mozaik-duvari`,
+        languages: {
+            "x-default": `${siteConfig.url}/hizmetler/fotograf-mozaik-duvari`,
+            tr: `${siteConfig.url}/hizmetler/fotograf-mozaik-duvari`,
+            en: `${siteConfig.url}/en/services/photo-mosaic-wall`,
+        },
+    },
 };
 
 export default async function PhotoMosaicPage({ searchParams }: { searchParams: Promise<{ oturum?: string }> }) {

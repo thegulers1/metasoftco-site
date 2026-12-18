@@ -97,7 +97,14 @@ export default async function EnCategoryHubPage({ params }: PageProps) {
                 name={category.name_en || category.name}
                 heroCopy={category.metaDescription_en || category.heroContent}
                 contentHtml={category.content_en}
-                services={category.services.map((service) => ({
+                services={[
+                    ...(category.slug === "photobooth-ve-fotograf-aktivasyonlari" ? [{
+                        id: "photo-mosaic-demo",
+                        title: "Live Photo Mosaic Wall",
+                        image: "/images/projeler/dynavit-kanyon/dynavit-baski-elde.webp",
+                        href: "/en/services/photo-mosaic-wall",
+                    }] : []),
+                    ...category.services.map((service) => ({
                     id: service.id,
                     title: shortServiceTitle(service.title_en || service.title, service.homeTitle_en),
                     image: serviceListingImage(service),
@@ -108,7 +115,8 @@ export default async function EnCategoryHubPage({ params }: PageProps) {
                         : service.type === "SALE"
                             ? `/urunler/${service.slug}`
                             : `/hizmetler/${category.slug}/${service.slug}`,
-                }))}
+                    })),
+                ]}
                 faqs={faqs}
             />
         </>
