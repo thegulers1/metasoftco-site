@@ -47,3 +47,7 @@ next-env.d.ts
 
 # Local SEO workflow cache
 .seo-cache/
+
+# Local work outputs (renders, videos, QA scripts) — kept on disk, not shipped
+/output/
+/tmp/
