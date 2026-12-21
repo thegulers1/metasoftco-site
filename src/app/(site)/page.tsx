@@ -6,6 +6,14 @@ import { getHomeData } from "@/lib/home-data";
 // Read database content at request time; Docker builds have no database access.
 export const dynamic = "force-dynamic";
 
+const shareImage = {
+    url: `${siteConfig.url}/images/metasoftco-home-share-v1.jpg`,
+    width: 1200,
+    height: 630,
+    type: "image/jpeg",
+    alt: "MetasoftCo – Yapay zekâ ile akılda kalan etkinlikler.",
+};
+
 export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
@@ -15,7 +23,7 @@ export const metadata: Metadata = {
         description: siteConfig.description,
         url: siteConfig.url,
         siteName: siteConfig.name,
-        images: [{ url: `${siteConfig.url}/og`, width: 1200, height: 630, alt: siteConfig.title }],
+        images: [shareImage],
         locale: siteConfig.locale,
         type: "website",
     },
@@ -23,7 +31,7 @@ export const metadata: Metadata = {
         card: "summary_large_image",
         title: siteConfig.title,
         description: siteConfig.description,
-        images: [`${siteConfig.url}/og`],
+        images: [shareImage],
         creator: siteConfig.social.twitter,
     },
     alternates: {
